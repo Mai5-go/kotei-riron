@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="固定資産税">
+<meta name="theme-color" content="#0F1A2B" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme:light)">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8;base64,eyJuYW1lIjoi5Zu65a6a6LOH55Sj56iOIOeQhuirlumBk+WgtCIsInNob3J0X25hbWUiOiLlm7rlrpros4fnlKPnqI4iLCJzdGFydF91cmwiOiIuLyIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiNGQkZDRkUiLCJ0aGVtZV9jb2xvciI6IiNGQkZDRkUiLCJvcmllbnRhdGlvbiI6InBvcnRyYWl0IiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2UvcG5nO2Jhc2U2NCxpVkJPUncwS0dnb0FBQUFOU1VoRVVnQUFBTFFBQUFDMENBWUFBQUE5elFZeUFBQVFRRWxFUVZSNDJ1MmRYV3dVNTczR241blpuZjJ3TVpqQUtSQ29FOU56RVQ0TU9kS1JXdEkwMkkyT1ZCMkZnRzF5VllsOFZPcE5TMGdnZ1NSdGxlYTBRRWdJU1hyVDZpUlh2YWdPeGhoY3FWWGJVOUtFWXFlcUZIQ0MyMVJ4cTFJNHlVbE9ZZ1AyZnN6dXpyem5ZbWJXNDJVL2pPMmRuWS9ua1N4dUxMVHMvbmoyZVovM1ArOHJUZVYxQVlvS2lHUytCUlNCcGlnQ1RWRUVtcUlJTkJWZVJWaHhVSFJvaWlMUUZFV2dLWXBBVXdTYW9zQ1dnNkxvMEJSRm9DbHFkcEVEekJ3VUhacWlDRFJGc2VXZ0tEbzBSYUFwaWtCVEZJR21LQzRLS1lvT1RSRm9paUxRRkVXZ0tZcEFVeFRZY2xBY0g2VW9SZzdxUmhtR2dCQUNRZ0M2UWZjZzBINkdXUWcweHhXb1VRV0tMR0Z4WElFQStLVklvUDBuM1REUUdsTndZdWdpM3YzN1IwaHJPZno0VjMrRUdwRWhBeENrdWs0Wm1xb0x6RXZqRWZTOS9TYzg5N05mbzMzbExWalcwb1MzUnYrR3p5WlRlS3AzSzlJNUhVSklrQ1MrWHdzcGFWempsUlQxZ1BuNDIzL0N3ZU8vUVZNOEJzTXdvQnNHRWpFVm4xNmJ3Z04zMzRtbmQzWWluVE1nQkFqMXdqbzBlVjQ0bUlVRjh5Z09Idjl2SkdNcVpGbENMbTlBTjRRSmUwc1RqcDg5RHdBVzFEcWhab2Iyc2pOUHd4eU5LSmlZVE9OZnZyQWFPN1pzeE1Sa0JoQW9RbjJ3N3cwa1ZRV1NCQWlHYW1ab2I4RWN2UkhtcVRRMnQ5K0tIM3o5YTFqV0ZJTnVHT2c3TzRLbExVa0w2Z3QwYWpxMGYyRHV1RzBWam4xakc1cmlLcTVtQzNobVp4Y2V1SHN6eHErbkFRQkxXNUk0ZnZaQ2lWUHpQU1hRRFZMQk1OQmFFK1lZc25rZGtpUWhsZFB4OU01T1FzMVpEbTg3ODZFeU1MLzBqVzFJeG1QSTVIVW9zcGtqaEFCU09SMVA3ZXdFQUJ3L2U4R0tIOGxpL0hqS2loOEc0d2NkMmtzdzI4NXN3d3lnNkw1cEMrcHlUbjJJVGsyZy9RQXpvU2JRZ1lPWlVITjgxRnN3SjJyQUhJc2htN05ncnZHK1NnQ0VBYVMxV1dScVRZY3dtS25wMFBPUWNQeFpNQXkwSnFJNFBud2p6QnVkTUZ2T0xHYjU5MHNTWUFnZ3BWVjI2b045YnlBWlV3RHJkOEZwUGJZYzg0SGFkdWErNFZFYzZpc1BjekkyM1dZSXpCNDY0WWdmS1UzSGdaMmRFQUQ2SEU3ZFYrTFVkdnZCejQwT1BlZVlVUTFtcHpQUFZjVk1iVG4xemhLbjdyTXpkWXlabWtCN0hHWkNUYUFEQnpPaDVuQlN3MkErWm1YbWhZYTVFdFNva2FrNTBFU0hydGxtMUZvQTNreWJNWmZYVTlwK1ZITnF0aDlzT1NxMkdUYk1oOHZBZkhRZWJjWmNvWGEySDVXYytnRGJEenAwcFpoeG9nck1UWFdNR2JPSkh3Y3FPUFZoWm1vQ1hTa3pld2xtUWsyZ0F3Y3pvU2JRZ1lPWlVITlJPTHREWU1yQWZOV0MrY1U1ekdhNFEvVjArN0hmV2lpZU9Ic0JyZFpDOFlTMVVOeGZzbENrUTRjQTV2NHlNRyt3WWJhZU5KRzlCSE1acDk2L3N4TzlkMi9HeEtUcDFLMFcxTStIMktsRE5UNnFHd1pha3hWZ2JsdUZGeCt4bkZuVG9TamU3Y0NLbzZkWkhmdDdPd0VCbkRoM0FhMkxra1dvQVdCL2IvaEdUMlhDYk1Gc0QrZlBjcDdaYzA1OUY1MDZORURmTk13K1VVMm96NFVQYXBrdyt4UG1XVUc5S0h4UUI3cmxzR0UrTVR5SzU4dkEvSUo5MUVET1kyM0dQTnFQSjYySEJQcnRURzFCTFVMU2ZzaGhjT1pLTVB2Wm1XczVkVStKVS9lSHhLbGx3bHgvbUlVUU1Gd2dpRkFIRUdpdndXd0lnWWlpSUI2TndEQUlOWUgyTWN5NklaQlVJL2owK2hUZXYvSXhGaVVqMEEyRFVCTm96TzdnUkkvQkhGY1ZUR2F5K041UGY0RTlQem1KMFV1Zm9DVVpSVUYzRitvbmEwQ05BRUd0N1B2Tzk1NE5rak1mcWRKbXVBMXpPcXRoMzJ1RCtQUGxqeUhMRXM2TWZJRE5hMWRqemZJV3BEVnphNzNlN1ljUVFFRVgyTnJSam9uSkxONFp1NHhFTElwRUxJcDN4aTVqZkRLTHJSM3R5T3ZtMVhPUTZOQ0V1UUxNVDd3MmlORkxIMkpSTW9ab1JFRTZtOE8rMTA1ajlOTEhXTnprSGFjK0VxRDRvZXo3em5lZjlmT2RKclZoVmwyR09WS0UrZUtsRDdHNEtRRmROeThIVWlNS01sb2ViN3c3aGpzdHA4NW9oYm83dFZSMGFnTmJPOVppWWpLRGQ4YXV6SERxQ2N1cEM3cS9MektTZyszTWFzT2MyWWJaNmNMVHdEdWRXblhScVFYU1dnRlA3dXhDejEyYnlqajFHU1JqRVYvZitTTDdGMmJWZ3pEbkxKZy91Z0ZtYjBBdDFZQjZ4QUcxNUV1b2xYM1BlSDlSYUs5VmltZk5OYW5vSHhyRmtSTXpZVjdmdGdvdlBHTGVhWkxObVNPZ1F0Um5uV00vbWEzckFqRUw1aWRmdDJHT1Z3WFVHVDkrOSs0WU5yV3Z4cHJsaTgzNElVMXZ3VXQxZVI4bEdFSWdyd3RzN1ZpTDhha016cytJSDFjd01abkJQUnZYV2d0RkFRa1MvTEplVlBZKzQ1K1dRemNNdERhcE9Ga0Y1a1k0YzhxQ2VYUVdNSmVGK3IweGJMYWdUcnVTcVUzM0xWU0JlbndxZzYwZGExR3dvZlpKcUpZSjgveGp4czNDWEM1K1BQRjZBK05IYnhlNlMrTEh5WE1qT0hMQ2YvRkRKc3p6ek14emhKbFFoeFRvSU1OTXFFTUdkQmhnSnRRQkJycjA0TVFsVldBKzhzZzJKQnd3aXpxL0p0MHcyNHhVSFdDdUJQWEZTeCtqeFFHMXFPdFplbWI3a2RJS2VLSUsxSWxZQkxCKzE0c0hSSHF5NVhBNjh3c1ZZUGJiQW5EMnM5UGVhVDhtU3RxUDgyTlhNT0h4OWtNbXpONkJ1WnhUNzI5Zy9LamsxQzk0T0g3SWhObGJNSmRDblNMVS9nU2FNQlBxd0FCTm1JTUN0UWNXaFk4M2VGRm9HQUpMbWxRTVZJRDVlUXRtellXakJpUkhtMkhtMThiQ1hHNmgrT1o3WStod3puN1UrL2dGQytxOExuQlB4WVZpRmwvcFdOdlE5OGdURG0wWUFzMkpLQWFHcDJHT0tETEdyNmRtd0p6TnVYTndvaTRFRXJFbzBwcDNZSzdtMUV1YVZlaXVQSGc3N2RUN0xLZis3Rm9Ld2hCWXVpaUovdCtmeDhzRGJ5S3VLcTQ4M2U1Sm9BMGhFSTlGOEpjci80ZFhCbjZIaEJxRklzdElhemw4OFk3YmNmaVIrNUNJVFR1ekd5NFlWV1Q4NzhRMVBQR2ZwL0huZjN5RUZvL0FqQmxkZUFRWkxZY0Rydy9pN2ZjdnV3YVJFK3JIZXpyeDlhLytLN0w1QWd4RG9MVTVpY0hoZC9IKzVVK1FVTjE1dXIweTBNTFIyRGZneDN3NlFvSXNtLyszZEYxZzFTMUxjTXVpQkhKNTNldzVYWGtkQW9vczRlcGtCcGMvR1ljYWpYaHlSMHdJQVRVYXdXZVRVL2p3MDJ0UVpObTF6MHFDaEVMQlFFeVIwTDVpR2V4dEZRRWdIbzJZbzYvQ3NWdlRnSitHT2JRc1NjaHFCZHl4WmpsMmJPbkF4R1FhRW9DbWhJciszNS9Ib2Y4NmcrWjQxSnlEZGdFczgvWG8ySERiQ3J6MHpSN0UxU2kwWE1GVHB5clpDNitwaklhbkh2ZzM5SHg1QTFMWlBHU1hOamQwdzhEU1JTcjZ6MTNFNGVPL1JsU0pRSkZsWEV0bHNQSDJXL0hQcTVaRHkrbXV2UjdQWldoWmxqQ1ZMZUNiLzM0WGV1KytFK05UYVVpUTBOcWN4S21oRWJ6WTcyNHRKTXNTcnFkeldQZjVmOEx6RDk5dlBTaFE4TWlWRlBaWGZnNzdldS9GOWkzck1USGxMc3l0eldZVGRiVC90MGpHVktnUkdWZFRhV3hxdnhVSEhyZ1hlUS9FczRhM0hFS1kyZkNlamRZSytxOVhrRkNqU0toUm5QK3JPV2p1ZkhxaTNrOXZTcEtFdEZiQW11V0wwZEcrR20rK040YU1sb2NhVVJwV1M1WEN2R1BMZWt4TTVjeTQ0U0xNQTBPamVORnVvaFFGVjFNWnJHOWJoY01QYjBOeklvNWNRVy80VnJqc2pVTUdyUlYwVHhkMjNMVUpFMU5XMTltY3hNQTU5NTA2b3NpNGxzcGhmZHZuY1BqaCs2Mm1wZENnYTkyOENuTzZDSE15cmlLVEt6UTBhbmhxWTJWR0xVU29mUWV6bDA1d2xiMjE0Q0hVaERsQXcwbUVtakFIYm56VS9qQlRXZ0Y3cTBCdEQ1b0hEZXB5TUkrN0NIUEJ4ekFEZ1BLWUY0OHhjQXlhVjJvL0pseHVQMlI1WnZ2eFZoM2FEeWZNZXh2c3pFZkx3SHpJNHpCNytwbENaL3lvNU5SSEd4Zy9EaTJ3VXhQbUVEd2tHeGFvQ1hPSWpqRUlPdFNFT1lRSHpRUVZhc0ljNHFQQW5PM0g0ejFkMkY0QjZrYTFIemNMZFRtWTNXNHpsbFNCK2FBUFlUWmJqcWY5ZENYRmplM0hoZEwyWXpLRHIyeWNmc3krM21kbXlwS0VkSzZBTmNzV1k5UHRxL0hXeGRydHh3eVllK3hCSS9lZCtkVFFLSTcybDRINUlYL0M3TXZ6b1V2angvWXRNNTM2MU5BSWpya2RQMlRUcWRlMWZRNkhIcXJ1MUY2QythV0F3ZXpiQTgvdHVlQktVQThNbFdacXVCWS9xa0h0TlpnVEFZUFppaHordkdQRmVXL0lQUnUvY0VQOHVPRFlmQ25vdWl2M2hzaXloSXkxK2VLTUg5R0lBc0MrdkNlSHZUMWZ4Zll0R3l5WUpmZnVvMmxXY1dyb0lsN3FQK09BT1lQMWJTdHg4S0hHVGhYeUZxd1pvNmQ1cy8wb0V6OU1wNDY2ZG0rSTZkU2E1ZFNtNCtYeUJVaVFTbURXWElUWktJRTVHa2lZZlEvMHpFTUc4M2lzUXFZK2FuMkk5VDVrMEg2MHpZYjZqcllWNXRkNFRNVzFWQVo3ZSsvRi9WczJZSHhLS3o1RFdhL1hBZWVobDgyeHNqQ3ZhMXVKSHo1a0gzcFpxUHN4RWE2WTNLV3BYQ0R1RUxVUERrekVvampXZndhbmhrYlEycHdFQUV4TXBiRjl5eVk4MXRPRmpKWjM3WkRCZ21HZ3RTbUdQN3gvR1I5K2RoWGRYOTVvT2JPYm1Ya2E1bVFKek5PWjJmL09IRGlndlFxMVlaMm5vU2d5VXRtY3k4OEFtakFmSytQTVFZUVpBQ0lJa093V0lXUEZEd0JGcU8zNEFjQlZxR1ZaZ3BZdlFPUkJtQWwwTUtDV0pNbTFLOUhDREhNZzd2cXVCZlhqVlRaZkVyR29ieStZSk13VkhGb2dvQ3BwUDZvNWRWckx3L0RSWFh4emdUbG9iVWFvSFByR25ibktsVjRRbk5xRytYU1ZhczUyWmpuQU1BY2U2TmxDL1hKeDg4Vi9VRHRoUGxhbW12dGhDR0pHcUlDK0dhZjJHOVNsTUNkQ0RyUFpjb2hRL0R2TkM5Z05nWFEyajhlNnEyVHFiak5UQzhQYm1ib216QSthTzVSWnpZSTVKSjl6QkNHUzA2bjNWSUY2VDdlN215L3pndmxrQlpoRDVzekJiemxxdEI4MjFBTEE2UktvaGNPcHZkWitPTnVNbDh2QS9JTUh6VFlqRS9BMmd3NWR3Nm1kVUovMnFGTTduYmtTekdGMTVsQXRDbXR0dnV6cDdzTDlKUXZGMDBNalJXaThzRkFrekFRNk1GQVRaZ0k5dDlrUEQwSk5tQW4wUEk1SXFPM1VjQkZxM1JyT0o4eHNPZVo4UUdSYXkrUFJLZ3ZGUjYyRllyM2JEeWZNcjVTQitUOUMzbWJRb1c4eWZqeGF3YWxmY1NGKzJERmpzQXJNZEdZQzdRdW9uWm1aTUJOb1gwTk5tQWwwWUtBbXpBVGExUjFGRytxckZhQ2VUL3RSYVFGNGpUQ3o1YWhuKzdIYmFqOEdoMGF3eEdvL0JxMzJZL2NjMnc4bnpLK1d3SHhIMjBvOHh6YUQ0NlAxR2ozTlpQUFl2YU1MRU1EZ3NBbjFFaWZVTzZ6WmoxbU9udG93RDVhRCtmTXI4ZjFkNFJ3QlplUndPVlB2N3U3Q3RpOU54dzhiNmxkdklsTVhZUjR1Nzh6ZmYzQ2JwKzRhSjlCaGhIcDRkbEJYZ3ZtcURmTXV3c3p4MFFaQkRaVEVqK0dabWJwMDlMU2FNNjlyVzRubmRwa0xRSTB3MDZIaDhnR1JhUzJQYjNkMzRiNHlUdjNLeVRPSWx4d1FXYWdWTTNaTkh6VWdjd0hJbHNOdHFFdWQrdWNPcC81NWlWUG5kUU90aTZyRG5DeHpiZ1kvSDBhT2hzYVBjbEIvYTNzbldwb2tuRDUzRVQ4YXFBMHpSYUE5Qy9YcG9RdUlxMUhjdHVJVy9Hamd0OFdUODAyWVZ4RG1oZjQ4eHE3bitLMjJJRWY1bWpjS0pHSlJ2SHJ5VEJGcVF3ams4Z1VJQU5HSWdxaWk0RHFkdVo0T1RaNFg4czZYakpiRDd1N09HVTRkaTVyN1YrWnRXYll6MzRka1BBb3RsN2RnNXVmQVJhSDN0aFFkN1VjbklGbmI1RTBKQU1ENFpBb2JicjhWeis2Nkx4UUhKekpEQnl4VGYydDdKeFJad2kvL2NCRXhOWUl2cld2SG50NTd5N1laMUFLOS94OWMxL2llMXZGNmpGZzBnZy8rNXhQSWtvVDJWY3RRMEEwVWRNTzEwL3dKTkxYZ1lNZlZLQVFBTFpjdnVqakZ5T0hiQ0pJbHlCd2ZEZHI0S2JmOTJISlFGRGljUkJGb2lpTFFGRVdnS1lwQVV4VFljbEIwYUlvaTBCUkZvQ21LUUZNVWdhYkFsb09pNk5BVXhmRlJpcUpEVXhTQnBnZzBSYkhsb0NnNk5FVVJhSW9pMEJTQnBpZ3VDaW1LRGsxUkJKcWlDRFJGb0NtS1FGT1V1L3AvYTFibllTdGhNZFlBQUFBQVNVVk9SSzVDWUlJPSIsInNpemVzIjoiMTgweDE4MCIsInR5cGUiOiJpbWFnZS9wbmciLCJwdXJwb3NlIjoiYW55In1dfQ==">
+<title>固定資産税 理論道場</title>
+<meta name="description" content="税理士試験・固定資産税の理論を、柱・てにをはから1日1題のペースで丸暗記するアプリ。">
+<style>
+:root{
+  --ink:#0F1A2B;--ink-2:#15233A;--ink-3:#1A2A44;
+  --raise:rgba(255,255,255,.055);--raise2:rgba(255,255,255,.1);
+  --gold:#7FB2F0;--gold-soft:#C2DBFA;--paper:#E8EEF7;--muted:#8C9EB8;
+  --jade:#9BD9A6;--suou:#F2A96F;--kw:#FF9E96;--kwmask:rgba(127,178,240,.34);
+  --cream1:rgba(255,255,255,.055);--cream2:rgba(127,178,240,.22);--cream3:rgba(127,178,240,.6);--track:rgba(255,255,255,.1);
+  --line:rgba(127,178,240,.28);--glow:rgba(127,178,240,.14);
+  --mincho:"Hiragino Mincho ProN","HiraMinProN-W3","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  --gothic:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP",Meiryo,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --ink:#FBFCFE;--ink-2:#FFFFFF;--ink-3:#FFFFFF;
+    --cream1:#F1F6FC;--cream2:#DDE9F8;--cream3:#B7CFEE;--track:#E6EAF0;
+    --raise:#F3F7FC;--raise2:#E6EEF8;
+    --gold:#4A78B5;--gold-soft:#1E3D6B;--paper:#22262D;--muted:#6D7787;
+    --jade:#2C8757;--suou:#B8542C;--kw:#D0342C;--kwmask:#DDE9F8;
+    --line:rgba(74,120,181,.32);--glow:rgba(221,233,248,.5);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--ink);background-image:radial-gradient(120% 60% at 50% -10%,var(--glow),transparent 60%);
+  color:var(--paper);font-family:var(--gothic);font-size:15px;line-height:1.75;-webkit-text-size-adjust:100%;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(70px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.wrap{max-width:700px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 10px;text-align:center}
+.crest{width:28px;height:28px;margin:0 auto 8px;position:relative}
+.crest i{position:absolute;inset:0;border:1px solid var(--gold);transform:rotate(45deg);opacity:.85}
+.crest i:nth-child(2){inset:8px;background:var(--gold);border:0;opacity:.9}
+.eyebrow{font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;color:var(--gold);opacity:.8;margin:0}
+h1{font-family:var(--mincho);font-size:27px;letter-spacing:.14em;margin:6px 0 4px;font-weight:600}
+.lede{color:var(--muted);font-size:12px;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top);z-index:30;background:var(--ink);border-bottom:1px solid var(--line);margin-top:12px}
+.tabs{display:flex;gap:2px;max-width:700px;margin:0 auto;padding:0 8px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:none;border:0;color:var(--muted);font-family:var(--gothic);font-size:13px;
+  padding:12px 11px 10px;letter-spacing:.04em;cursor:pointer;border-bottom:2px solid transparent}
+.tab[aria-selected="true"]{color:var(--gold-soft);border-bottom-color:var(--gold);font-weight:600}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
+main{padding-top:16px}
+.panel[hidden]{display:none}
+.sect-note{color:var(--muted);font-size:12.5px;margin:0 0 14px;line-height:1.8}
+.picker{display:flex;gap:6px;overflow-x:auto;padding-bottom:9px;margin-bottom:10px;scrollbar-width:none}
+.picker::-webkit-scrollbar{display:none}
+.pk{flex:0 0 auto;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:6px 12px;font-size:12px;cursor:pointer;letter-spacing:.04em;position:relative;font-family:var(--gothic);white-space:nowrap}
+.pk.num{font-family:var(--mono)}
+.pk[aria-pressed="true"]{border-color:var(--gold);background:var(--cream2);color:var(--gold-soft);font-weight:700}
+.pk[data-done="1"]::after{content:"";position:absolute;top:-3px;right:-3px;width:6px;height:6px;background:var(--jade);transform:rotate(45deg)}
+.pk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.rhead{border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:12px 2px;margin-bottom:6px;position:relative}
+.rhead .chap{position:absolute;top:-10px;right:0;background:var(--ink);padding:0 8px;font-family:var(--mincho);font-size:11.5px;letter-spacing:.2em;color:var(--gold-soft)}
+.rhead .no{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1;color:var(--gold-soft)}
+.rhead .no small{font-size:11px;letter-spacing:.2em;font-weight:400;margin-right:8px;vertical-align:middle;font-family:var(--mincho)}
+.rhead .ttl{font-family:var(--mincho);font-size:16.5px;line-height:1.6;margin-top:6px;letter-spacing:.02em}
+.rhead .sub{font-family:var(--mincho);font-size:12.5px;color:var(--muted);margin-top:2px}
+.rmeter{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.08em;margin:9px 0 5px}
+.rmeter b{color:var(--gold-soft);font-weight:500}
+.bar{height:2px;background:var(--track);margin-bottom:16px}
+.bar span{display:block;height:100%;background:var(--gold);transition:width .3s}
+.ctrl{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+.ctrl button{flex:1;min-width:90px;background:transparent;border:1px solid var(--line);color:var(--muted);
+  padding:9px 4px;font-size:12px;font-family:var(--gothic);cursor:pointer;border-radius:999px}
+.ctrl button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-soft);background:var(--raise);font-weight:600}
+.ctrl button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sec{margin-bottom:22px}
+.sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:3px;padding:6px 11px;margin-bottom:11px;background:var(--raise)}
+.sec-h .n{font-family:var(--mincho);font-size:15px;letter-spacing:.1em;font-weight:600}
+.sec-h .ref{font-family:var(--mincho);font-size:11px;color:var(--muted)}
+.sec-h .st{font-size:12px;color:var(--gold);margin-left:auto}
+.pi{margin-bottom:6px}
+.pi-h{width:100%;text-align:left;background:var(--raise);border:0;border-left:2px solid var(--line);color:inherit;
+  font-family:inherit;cursor:pointer;padding:9px 11px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.pi-h:hover{border-left-color:var(--gold)}
+.pi-h:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.pi[data-lv="2"]{margin-left:14px}.pi[data-lv="3"]{margin-left:28px}.pi[data-lv="4"]{margin-left:42px}
+.pi[data-open="1"] .pi-h{background:var(--raise2);border-left-color:var(--gold)}
+.pi[data-ok="1"] .pi-h{border-left-color:var(--jade)}
+.pi-h .mk{font-family:var(--mono);font-size:12px;color:var(--gold);flex:0 0 auto;min-width:22px}
+.pi-h .hd{font-family:var(--mincho);font-size:15px;font-weight:600;letter-spacing:.03em}
+.pi-h .hd.plain{font-weight:400;color:var(--muted);font-size:13px}
+.pi-h .ref{font-family:var(--mincho);font-size:11px;color:var(--muted)}
+.pi-h .st{font-size:11px;color:var(--gold);margin-left:auto}
+.pi-h .ok{color:var(--jade);font-size:12px;margin-left:5px}
+.pi-b{padding:11px 10px 3px 13px;border-left:2px solid var(--line);animation:rise .2s ease}
+@keyframes rise{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.ln{margin:0 0 .35em;font-family:var(--mincho);font-size:15.5px;line-height:2.0;letter-spacing:.01em;text-indent:1em}
+.frac-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:.6em 0;font-family:var(--mincho);font-size:13px}
+.frac{display:inline-flex;flex-direction:column;text-align:center}
+.frac .n{border-bottom:1px solid var(--muted);padding:0 6px 1px}
+.frac .d{padding:1px 6px 0}
+.kw{color:var(--kw)}
+body[data-sheet="1"] .kw{background:var(--kwmask);color:transparent;border-radius:3px;cursor:pointer;box-shadow:0 0 0 1px rgba(74,120,181,.22) inset}
+body[data-sheet="1"] .kw.on{background:transparent;color:var(--kw)}
+.pi-act{display:flex;gap:8px;margin:9px 0 3px}
+.pi-act button{background:transparent;border:1px solid var(--line);color:var(--muted);font-size:11.5px;padding:6px 14px;border-radius:999px;cursor:pointer;font-family:var(--gothic)}
+.pi-act button.on{border-color:var(--jade);color:var(--jade);background:var(--raise2);font-weight:600}
+.pager{display:flex;gap:9px;margin-top:22px}
+.pager button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);padding:12px;font-size:13px;font-family:var(--gothic);cursor:pointer;border-radius:999px}
+/* てにをは */
+.tw{margin-bottom:5px}
+.tw-h{display:flex;gap:8px;align-items:baseline}
+.tw .mk{font-family:var(--mono);font-size:12.5px;color:var(--gold);flex:0 0 30px}
+.tw .sk{flex:1;font-family:var(--mincho);font-size:15px;line-height:2.2;letter-spacing:.02em;
+  border-bottom:1px solid var(--line);padding-bottom:3px;cursor:pointer;min-height:1.9em}
+.tw .sk .sep{color:var(--gold);opacity:.55;padding:0 .35em}
+.tw .sk .blank{color:var(--muted);opacity:.35}
+.tw[data-lv="2"]{margin-left:16px}.tw[data-lv="3"]{margin-left:32px}.tw[data-lv="4"]{margin-left:48px}
+.tw .full{font-family:var(--mincho);font-size:14.5px;line-height:1.95;padding:8px 0 6px;text-indent:1em;animation:rise .2s ease}
+.tw .hd{font-family:var(--mincho);font-size:13px;color:var(--muted)}
+.tw .full .fh{font-family:var(--mincho);font-size:13.5px;color:var(--gold-soft);text-indent:0;margin-bottom:2px;font-weight:600}
+.twsec{font-family:var(--mincho);font-size:14.5px;letter-spacing:.1em;margin:18px 0 8px;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:4px}
+/* 一覧 */
+.search{width:100%;background:var(--raise);border:1px solid var(--line);color:var(--paper);padding:11px 13px;font-size:14px;font-family:var(--gothic);border-radius:999px;margin-bottom:12px}
+.search:focus{outline:none;border-color:var(--gold)}
+.search::placeholder{color:var(--muted)}
+.chapgrp{margin-bottom:20px}
+.chapgrp h3{font-family:var(--mincho);font-size:12.5px;letter-spacing:.18em;color:var(--gold-soft);margin:0 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.li{width:100%;text-align:left;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;padding:11px 2px;display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--raise2)}
+.li .no{font-family:var(--mono);font-size:12.5px;color:var(--gold);flex:0 0 40px}
+.li .tt{flex:1;font-family:var(--mincho);font-size:14.5px;line-height:1.6}
+.li .pg{font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:0 0 auto}
+.hit{font-size:12.5px;color:var(--muted);padding:0 2px 11px 52px;line-height:1.8}
+.hit mark{background:var(--cream2);color:var(--gold-soft);padding:0 2px}
+/* 記録 */
+.stat-row{display:flex;gap:8px;margin-bottom:18px}
+.stat{flex:1;border:1px solid var(--line);padding:12px 6px;text-align:center;border-radius:9px}
+.stat b{display:block;font-family:var(--mono);font-size:21px;color:var(--gold-soft);font-weight:600;line-height:1.3}
+.stat span{font-size:10.5px;color:var(--muted)}
+.gauge{margin-bottom:11px;cursor:pointer}
+.g-top{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;gap:10px}
+.g-top span:first-child{font-family:var(--mincho)}
+.g-top em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:0 0 auto}
+.g-bar{height:5px;background:var(--track)}
+.g-bar span{display:block;height:100%;background:var(--cream3);transition:width .4s}
+.link{background:none;border:0;color:var(--muted);font-size:12px;font-family:var(--gothic);cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px}
+/* 復習スケジュール */
+.today-hd{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.today-hd b{font-family:var(--mono);font-size:30px;color:var(--gold-soft);font-weight:600;line-height:1}
+.today-hd span{font-family:var(--mincho);font-size:14px}
+.due{border:1px solid var(--line);border-left:3px solid var(--gold);padding:12px 13px;margin-bottom:9px;border-radius:9px;background:var(--raise)}
+.due[data-late="1"]{border-left-color:var(--suou)}
+.due[data-done="1"]{border-left-color:var(--jade);opacity:.55}
+.due[data-ahead="1"]{border-left-color:var(--muted);background:transparent}
+.due-top .tag.ahead{color:var(--muted);border-color:var(--line)}
+.subhd{font-family:var(--mincho);font-size:13.5px;letter-spacing:.08em;color:var(--gold-soft);margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.due-top{display:flex;align-items:baseline;gap:9px;margin-bottom:3px}
+.due-top .no{font-family:var(--mono);font-size:13px;color:var(--gold);font-weight:600}
+.due-top .tag{font-size:10.5px;color:var(--suou);border:1px solid var(--suou);padding:0 5px;border-radius:2px}
+.due-top .tag.new{color:var(--gold-soft);border-color:var(--gold)}
+.due-top .st{margin-left:auto;font-size:11px;color:var(--gold)}
+.due .tt{font-family:var(--mincho);font-size:14.5px;line-height:1.6;display:block;margin-bottom:9px}
+.due .acts{display:flex;gap:6px}
+.due .acts button{flex:1;background:transparent;border:1px solid var(--line);color:var(--muted);
+  font-size:11.5px;padding:8px 2px;border-radius:7px;cursor:pointer;font-family:var(--gothic);line-height:1.35}
+.due .acts button.open{flex:0 0 68px;border-color:var(--gold);color:var(--gold-soft)}
+.due .acts button em{display:block;font-style:normal;font-size:9.5px;opacity:.7;font-family:var(--mono)}
+.due .acts button.g0{border-color:rgba(201,100,122,.5)}
+.due .acts button.g2{border-color:rgba(95,174,140,.5)}
+.fc{display:flex;align-items:stretch;gap:2px;height:60px;margin:6px 0 4px}
+.fc div{flex:1;background:var(--track);position:relative;border-radius:1px;min-width:0}
+.fc div span{position:absolute;bottom:0;left:0;right:0;background:var(--cream3);border-radius:2px;min-height:2px}
+.fc div[data-t="1"]{background:var(--track)}
+.fc div[data-t="1"] span{background:var(--suou);opacity:.55}
+.fcx{display:flex;gap:2px;font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.fcx span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.fcx span{flex:1;text-align:center}
+.rate{border-top:1px solid var(--line);margin-top:26px;padding-top:16px}
+.rate h4{font-family:var(--mincho);font-size:14px;margin:0 0 3px;letter-spacing:.06em}
+.rate p{margin:0 0 11px;font-size:11.5px;color:var(--muted)}
+.rate .acts{display:flex;gap:7px}
+.rate .acts button{flex:1;background:transparent;border:1px solid var(--line);color:var(--paper);
+  padding:11px 4px;font-size:12.5px;border-radius:7px;cursor:pointer;font-family:var(--gothic);line-height:1.4}
+.rate .acts button em{display:block;font-style:normal;font-size:10px;color:var(--muted);font-family:var(--mono)}
+.rate .acts .g0{border-color:rgba(201,100,122,.55)}
+.rate .acts .g2{border-color:rgba(95,174,140,.55)}
+.oh{border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);padding:12px 2px;margin-bottom:14px;position:relative}
+.oh .chap{position:absolute;top:-10px;right:0;background:var(--ink);padding:0 8px;font-family:var(--mincho);font-size:11.5px;letter-spacing:.2em;color:var(--gold-soft)}
+.oh .no{font-family:var(--mono);font-size:25px;font-weight:700;line-height:1;color:var(--gold-soft)}
+.oh .no small{font-size:11px;letter-spacing:.2em;font-weight:400;margin-right:8px;font-family:var(--mincho)}
+.oh .meta{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.oh .pt{font-family:var(--mono);border:1px solid var(--line);border-radius:999px;padding:2px 8px;margin-right:7px;color:var(--gold-soft)}
+.oln{margin:0 0 .5em;font-family:var(--mincho);font-size:15px;line-height:1.95;letter-spacing:.01em;
+  padding-left:calc(var(--i,0)*1.1em);text-indent:1em}
+.oln.b{font-family:var(--gothic);font-weight:700;font-size:14.5px;color:var(--gold-soft);text-indent:0;margin-top:.7em}
+.oblk{border-left:2px solid var(--line);padding:2px 0 2px 12px;margin-bottom:16px}
+.osec{font-family:var(--mincho);font-size:13.5px;letter-spacing:.12em;color:var(--gold-soft);
+  margin:20px 0 9px;padding-bottom:4px;border-bottom:1px solid var(--line);font-weight:600}
+.xref{color:var(--gold-soft);border-bottom:1px dashed var(--gold);cursor:pointer;text-indent:0}
+.oact{display:flex;gap:8px;margin:16px 0 4px;flex-wrap:wrap}
+.oact button{flex:1;min-width:110px;background:transparent;border:1px solid var(--line);color:var(--paper);
+  padding:12px 6px;font-size:13px;font-family:var(--gothic);cursor:pointer;border-radius:999px}
+.oact button.on{border-color:var(--gold);background:var(--raise2);color:var(--gold-soft);font-weight:600}
+.oact button.done{border-color:var(--jade);color:var(--jade);background:var(--raise2);font-weight:600}
+.oact button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pk.num.q{font-family:var(--mono)}
+.rk{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;line-height:1;
+  padding:3px 5px 2px;border-radius:999px;border:1px solid var(--line);color:var(--muted);letter-spacing:.04em}
+.rk[data-r="A"]{background:var(--cream3);border-color:var(--gold);color:var(--gold-soft)}
+.rk[data-r="B"],.rk[data-r="C/B"]{color:var(--gold-soft);border-color:var(--gold)}
+.rk[data-r="C"]{color:var(--muted)}
+.rk[data-r="—"]{opacity:.55}
+.rhead .rk{font-size:11px;padding:4px 7px 3px;vertical-align:middle;margin-left:9px}
+.pk .rk{font-size:8.5px;padding:2px 4px 1px;margin-left:5px;border-width:1px}
+.pk[aria-pressed="true"] .rk{background:transparent;border-color:var(--gold);color:var(--gold-soft)}
+.chipsep{flex:0 0 auto;align-self:center;width:1px;height:18px;background:var(--line);margin:0 4px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:32px 10px;line-height:1.9}
+footer{margin:36px 0 8px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.9;text-align:center}
+footer .seal{font-family:var(--mincho);letter-spacing:.3em;color:var(--gold);font-size:12px;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-sheet="1">
+<div class="wrap">
+<header>
+  <div class="crest"><i></i><i></i></div>
+  <p class="eyebrow">KOTEI-SHISANZEI · RIRON DOJO</p>
+  <h1>固定資産税 理論道場</h1>
+  <p class="lede">柱で暗唱 → てにをはで骨格確認 → タップで本文照合</p>
+</header>
+<nav><div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-view="today">今日の復習</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="riron">理論本文</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="tw">てにをは</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="ouyou">応用問題</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="list">理論一覧</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="stats">学習記録</button>
+</div></nav>
+<main>
+  <section class="panel" id="v-today">
+    <div id="todayBox"></div>
+  </section>
+  <section class="panel" id="v-riron" hidden>
+    <div class="picker" id="chapChips"></div>
+    <div class="picker" id="picker"></div>
+    <div id="rironBox"></div>
+    <div class="rate" id="rateBox"></div>
+    <div class="pager"><button id="pPrev">← 前の問題</button><button id="pNext">次の問題 →</button></div>
+  </section>
+  <section class="panel" id="v-tw" hidden>
+    <p class="sect-note">本文から「てにをは」だけを抜き出した骨格です。区切りを見ながら中身を思い出し、行をタップすると本文が出ます。</p>
+    <div class="picker" id="chapChips2"></div>
+    <div class="picker" id="picker2"></div>
+    <div id="twBox"></div>
+    <div class="pager"><button id="tPrev">← 前の問題</button><button id="tNext">次の問題 →</button></div>
+  </section>
+  <section class="panel" id="v-ouyou" hidden>
+    <p class="sect-note">応用理論の問題と解答例です。問題を読んで答えを組み立ててから、解答例を開いて照合します。解答例のなかの「問題○−○」は、タップするとその理論本文に飛びます。</p>
+    <div class="picker" id="ouChaps"></div>
+    <div class="picker" id="ouPick"></div>
+    <div id="ouBox"></div>
+    <div class="pager"><button id="oPrev">← 前の問題</button><button id="oNext">次の問題 →</button></div>
+  </section>
+  <section class="panel" id="v-list" hidden>
+    <input class="search" id="q" type="search" placeholder="本文を検索(例:賦課期日、免税点、縦覧帳簿)" autocomplete="off">
+    <div id="listBox"></div>
+  </section>
+  <section class="panel" id="v-stats" hidden>
+    <div class="stat-row">
+      <div class="stat"><b id="sR">0</b><span>収録問題</span></div>
+      <div class="stat"><b id="sP">0</b><span>言えた段落</span></div>
+      <div class="stat"><b id="sT">0</b><span>総段落</span></div>
+      <div class="stat"><b id="sQ">0</b><span>解けた応用</span></div>
+    </div>
+    <div id="gauges"></div>
+    <div style="text-align:center;margin-top:24px"><button class="link" id="btnReset">学習記録をすべて消す</button></div>
+  </section>
+</main>
+<footer>
+  <div class="seal">合 格</div>
+  本文・赤字は手持ちの理論教材のとおりです。<br>全24問／262段落収録
+</footer>
+</div>
+<script>
+const RIRON=
+[{"no":"1-1","chap":"課税要件","ttl":"課税客体","sub":"","rank":"","secs":[{"n":"〔1〕","h":"固定資産税の課税客体","st":2,"ref":"法341一、法342①、法359","t":"固定資産税の課税客体は、《固定資産》である。ここに固定資産とは、《土地》、《家屋》及び《償却資産》を総称するものである。\nなお、課税客体となり得るか否かは、《賦課期日》（当該年度の初日の属する年の1月1日をいう。）《における現況により判定》される。","items":[]},{"n":"〔2〕","h":"土地の意義","st":2,"ref":"法341二、法343⑧","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"土地とは、《田、畑、宅地、塩田、鉱泉地、池沼、山林、牧場、原野その他の土地》をいう。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"公有水面埋立法の規定による《竣功前》の埋立地等で工作物を設置し、その他《土地を使用する場合と同様の状態で使用されているもの》については、これらの《埋立地等をもって土地とみなし》、固定資産税を《課することができる》。\nただし、《埋立て》又は《干拓》に関する《工事について使用》されているものは《除かれる》。","lv":1}]},{"n":"〔3〕","h":"家屋の意義","st":2,"ref":"法341三","t":"家屋とは、《住家、店舗、工場（発電所及び変電所を含む。）、倉庫その他の建物》をいう。\nなお、鶏舎、豚舎、堆肥舎等の《簡易な建物》は、社会通念上家屋と認められないものがほとんどであるため、原則として課税客体からは《除かれる》。","items":[]},{"n":"〔4〕","h":"償却資産の意義","st":2,"ref":"法341四","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"償却資産とは、《土地及び家屋以外》の《事業の用に供することができる資産》でその《減価償却額又は減価償却費》が、法人税法又は所得税法の規定による所得の計算上、《損金又は必要な経費に算入》されるものをいう。\nなお、これに類する資産で《法人税》又は《所得税》を《課されない者が所有》するものは課税客体たる償却資産に《含まれる》。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"次の①から⑤の資産は、課税客体たる償却資産から《除かれる》。","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"鉱業権、漁業権、特許権その他の《無形減価償却資産》","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"いわゆる《少額の減価償却資産》又は《一括償却資産》","lv":2},{"mk":"③","h":"","ref":"","st":0,"t":"《取得価額20万円未満のリース資産》","lv":2},{"mk":"④","h":"","ref":"","st":0,"t":"《自動車税の課税客体》である自動車並びに《軽自動車税の課税客体》である原動機付自転車、軽自動車、小型特殊自動車及び二輪の小型自動車","lv":2},{"mk":"⑤","h":"","ref":"","st":0,"t":"牛、馬、果樹その他の《生物》","lv":2}]},{"mk":"⑶","h":"","ref":"","st":0,"t":"事業の用に供することができる資産とは、現実に事業の用に供しているもののみをいうものではなく、《遊休、未稼働のものでも事業の用に供し得る状態の資産》であればこれに《含まれる》。","lv":1},{"mk":"⑷","h":"","ref":"","st":0,"t":"次の①から④の資産は、現実に減価償却額又は減価償却費が損金又は必要な経費に算入されていないものであるが、《本来減価償却のできる資産》であるから、《事業の用に供し得る状態のもの》であれば課税客体たる償却資産に《含まれる》。","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"帳簿に記録されていない《簿外資産》","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"すでに減価償却を終わっている《償却済資産》","lv":2},{"mk":"③","h":"","ref":"","st":0,"t":"赤字決算のため《減価償却を行っていない資産》","lv":2},{"mk":"④","h":"","ref":"","st":0,"t":"《建設仮勘定として経理されている資産》でその一部が《賦課期日現在すでに完成し使用》されているもの","lv":2}]}]},{"n":"〔5〕","h":"特定附帯設備","st":2,"ref":"法343⑩","t":"《特定附帯設備》（《家屋の附帯設備》であって、当該《家屋の所有者以外の者》がその《事業の用に供するため取り付けたもの》であり、かつ、当該《家屋に付合》したことにより当該《家屋の所有者が所有》することとなったもの）については、当該《取り付けた者の事業の用に供することができる資産である場合に限り》、当該《取り付けた者を所有者とみなし》、当該特定附帯設備のうち《家屋に属する部分は償却資産とみなし》て固定資産税を《課することができる》。","items":[]}]},{"no":"1-2","chap":"課税要件","ttl":"課税団体","sub":"","rank":"","secs":[{"n":"〔1〕","h":"原則","st":2,"ref":"法342①、法359","t":"固定資産税の課税団体は、《賦課期日》（当該年度の初日の属する年の1月1日をいう。）《における固定資産所在の市町村》である。","items":[]},{"n":"〔2〕","h":"特例","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"都の特別区の場合","ref":"法734","st":0,"t":"都の《特別区の区域》においては、《都》が課税団体となる。","lv":1},{"mk":"⑵","h":"公有水面埋立法により使用する埋立地等の場合","ref":"法343⑧","st":0,"t":"公有水面埋立法の規定による《竣功前》の埋立地等で工作物を設置し、その他《土地を使用する場合と同様の状態で使用されているもの》については、これらの《埋立地等をもって土地とみなし》、固定資産税を《課することができる》。\nこの場合には、これらの《埋立地等が隣接する土地の所在する市町村》をこれらの《埋立地等が所在する市町村とみなす》こととされており、《当該市町村が課税団体》となる。","lv":1},{"mk":"⑶","h":"移動性償却資産又は可動性償却資産の場合","ref":"法342②","st":0,"t":"償却資産のうち船舶、車両その他これらに類する物件については、《総務大臣指定資産に該当する場合を除き》、その《主たる定けい場》又は《定置場所在の市町村》を《固定資産所在の市町村》とし、《船舶》についてその《主たる定けい場が不明》である場合には、《定けい場所在の市町村で船籍港があるもの》を《主たる定けい場所在の市町村》と《みなす》。\nしたがって、これらの資産については、その《主たる定けい場》又は《定置場所在の市町村が課税団体》となる。","lv":1},{"mk":"⑷","h":"総務大臣指定資産の場合","ref":"法389①","st":0,"t":"総務大臣指定資産については、《道府県知事》（《関係市町村が二以上の道府県に係るときは、総務大臣》。）が、総務省令で定めるところにより、当該《固定資産が所在するものとされる市町村》及びその《価格等を決定》し、決定した価格等を当該市町村に《配分》することとされており、《価格等の配分を受けた市町村が課税団体》となる。","lv":1},{"mk":"⑸","h":"大規模の償却資産の場合","ref":"法349の4①、法740、法734⑤","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"市町村は、大規模の償却資産については、《課税定額を課税標準》として固定資産税を課することとされており、《課税定額部分については当該市町村が課税団体》となる。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"大規模の償却資産が所在する市町村を包括する道府県は、当該大規模の償却資産の価額のうち《課税定額を超える部分の金額を課税標準》として固定資産税を課することとされており、《課税定額を超える部分については当該道府県が課税団体》となる。","lv":2},{"mk":"③","h":"","ref":"","st":0,"t":"上記の規定は《都の特別区》及び《政令指定都市》については《適用しない》。","lv":2}]}]},{"n":"〔3〕","h":"用語の意義","st":1,"ref":"","t":"","items":[{"mk":"⑴","h":"総務大臣指定資産","ref":"法389①","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"総務省令で定める船舶、車両その他の移動性償却資産又は可動性償却資産で《二以上の市町村にわたって使用》されるもののうち《総務大臣が指定》するもの","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"鉄道、軌道、発電、送電、配電若しくは電気通信の用に供する固定資産又は《二以上の市町村にわたって所在》する固定資産で、その《全体を一の固定資産として評価しなければ適正な評価ができない》と認められるもののうち《総務大臣が指定》するもの","lv":2}]},{"mk":"⑵","h":"大規模の償却資産","ref":"法349の4①","st":0,"t":"《一の納税義務者が所有》する償却資産で、その《価額の合計額が法定金額を超えるもの》","lv":1}]}]},{"no":"1-3","chap":"課税要件","ttl":"納税義務者","sub":"","rank":"","secs":[{"n":"〔1〕","h":"原則","st":2,"ref":"法343①、法359","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産税の納税義務者は、《賦課期日》（当該年度の初日の属する年の1月1日をいう。）《における固定資産の所有者》である。","lv":1},{"mk":"⑵","h":"所有者の定義","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"土地又は家屋","ref":"法343②","st":0,"t":"《土地》又は《家屋》については、《登記簿》又は《土地補充課税台帳》若しくは《家屋補充課税台帳》に《所有者》（区分所有家屋については、《区分所有者》とする。）《として登記》又は《登録》がされている者をいう。\nこの場合において、《所有者として登記》又は《登録》がされている《個人が賦課期日前に死亡しているとき》、若しくは《所有者として登記》又は《登録》がされている《法人が同日前に消滅しているとき》、又は《所有者として登記》されている《固定資産税の非課税団体が同日前に所有者でなくなっているとき》は、《同日において》当該土地又は家屋を《現に所有している者》をいう。","lv":2},{"mk":"②","h":"償却資産","ref":"法343③","st":0,"t":"《償却資産》については、《償却資産課税台帳に所有者として登録》されている者をいう。","lv":2}]},{"mk":"⑶","h":"共有物等の取扱い","ref":"法10の2","st":0,"t":"《共有物等》に対する地方団体の徴収金は、納税者が《連帯して納付する義務を負う》。","lv":1}]},{"n":"〔2〕","h":"特例","st":0,"ref":"","t":"","items":[{"mk":"⑴","h":"質権者又は地上権者に対する課税","ref":"法343①","st":2,"t":"《質権》又は《百年より永い存続期間の定めのある地上権》の目的である《土地》については、その《質権者》又は《地上権者》が納税義務者となる。","lv":1},{"mk":"⑵","h":"みなし所有者に対する課税","ref":"","st":2,"t":"次の場合には、《所有者とみなされた者が納税義務者》となる。","lv":1,"items":[{"mk":"①","h":"所有者が不明の場合","ref":"法343④、⑤","st":0,"t":"","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"市町村は、固定資産の《所有者》が《震災、風水害、火災その他の事由》により《不明》である場合には、その《使用者を所有者とみなし》て、固定資産課税台帳に登録し、その者に固定資産税を《課することができる》。","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"市町村は、《相当な努力が払われたと認められる》ものとして政令で定める《方法により探索を行っても》なお固定資産の《所有者》が《不明》である場合（(イ)に規定する場合を除く。）には、その《使用者を所有者とみなし》て、固定資産課税台帳に登録し、その者に固定資産税を《課することができる》。","lv":3},{"mk":"(ハ)","h":"","ref":"","st":0,"t":"市町村は、上記の規定により固定資産課税台帳に登録をしようとするときは、あらかじめ、その旨を当該《使用者》に《通知》しなければならない。","lv":3}]},{"mk":"②","h":"国が買収した農地等の場合","ref":"法343⑥","st":0,"t":"農地法の規定により農林水産大臣が管理する土地又は旧相続税法等の規定により国が収納した農地については、下記の者をそれぞれ《所有者とみなす》。","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"《買収し、又は収納した日から》国が当該土地又は農地を他人に売り渡し、その《所有権が売渡しの相手方に移転する日まで》は、その《使用者》","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"《その日後》当該売渡しの相手方が登記簿に所有者として《登記される日まで》は、その《売渡しの相手方》","lv":3}]},{"mk":"③","h":"土地区画整理事業又は土地改良事業に係る施行地の場合","ref":"法343⑦","st":0,"t":"土地区画整理事業又は土地改良事業の施行に係る土地については、《仮換地等の指定》があった場合又は《仮使用地》がある場合には、下記の者をそれぞれ《所有者とみなすことができる》。","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"当該《仮換地等又は仮使用地について使用し、又は収益することができることとなった日から換地処分の公告がある日まで》は、","lv":3,"items":[{"mk":"㋑","h":"","ref":"","st":0,"t":"《仮換地等》にあっては当該《仮換地等に対応する従前の土地》について《登記簿》又は《土地補充課税台帳》に《所有者として登記》又は《登録》がされている者","lv":4},{"mk":"㋺","h":"","ref":"","st":0,"t":"《仮使用地》にあっては土地区画整理事業の施行者以外の《仮使用地の使用者》","lv":4}]},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"《換地処分の公告があった日から》換地又は保留地を取得した者が登記簿に当該換地又は保留地に係る《所有者として登記される日まで》は、当該《換地又は保留地を取得した者》","lv":3}]},{"mk":"④","h":"公有水面埋立法により使用する埋立地等の場合","ref":"法343⑧","st":0,"t":"公有水面埋立法の規定による《竣功前》の埋立地等で工作物を設置し、その他《土地を使用する場合と同様の状態で使用されているもの》については、これらの《埋立地等をもって土地とみなし》、固定資産税を《課することができる》。\nこの場合には、下記の者をそれぞれ《所有者とみなすことができる》。","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"《都道府県等以外の者が使用》する埋立地等にあっては、その《使用する者》","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"《都道府県等が使用》する埋立地等にあっては、《都道府県等以外の者に使用させている場合に限り》、当該埋立地等を《使用する者》（一定の者を除く。）","lv":3}]},{"mk":"⑤","h":"信託償却資産の場合","ref":"法343⑨","st":0,"t":"《信託会社》（信託業務を兼営する金融機関を含む。）《が信託の引受けをした償却資産》で、その信託行為の定めるところにしたがい当該信託会社が他の者にこれを《譲渡することを条件として当該他の者に賃貸》しているものについては、当該償却資産が当該《他の者の事業の用に供するもの》であるときは、当該《他の者をもって所有者とみなす》。","lv":2},{"mk":"⑥","h":"特定附帯設備の場合","ref":"法343⑩","st":0,"t":"《特定附帯設備》（《家屋の附帯設備》であって、当該《家屋の所有者以外の者》がその《事業の用に供するため取り付けたもの》であり、かつ、当該《家屋に付合》したことにより当該《家屋の所有者が所有》することとなったもの）については、当該《取り付けた者の事業の用に供することができる資産である場合に限り》、当該《取り付けた者を所有者とみなし》て固定資産税を《課することができる》。","lv":2}]},{"mk":"⑶","h":"その他の特例","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"償却資産の所有権留保付売買の場合","ref":"法342③","st":2,"t":"償却資産に係る売買があった場合に、《売主が当該償却資産の所有権を留保しているとき》は、当該償却資産は《売主及び買主の共有物とみなされ》、売主及び買主が《連帯納税義務を負う》。\nただし、実際の賦課徴収については、社会の納税意識に合致するよう《原則として買主に対して課税》するものとされている。","lv":2},{"mk":"②","h":"区分所有家屋及び特定共用土地の場合","ref":"法352①、法352の2①","st":1,"t":"","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"《区分所有家屋》に対して課する固定資産税については、《区分所有者は》、《共有物等に係る連帯納税義務の規定にかかわらず》、当該《区分所有家屋の固定資産税額を》、《一定の割合により按分した額を》、《納付する義務を負う》。","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"《特定共用土地》に対して課する固定資産税については、《共用土地納税義務者は》、《共有物等に係る連帯納税義務の規定にかかわらず》、当該《特定共用土地の固定資産税額を》、《一定の割合により按分した額を》、《納付する義務を負う》。","lv":3}]}]}]}]},{"no":"1-4","chap":"課税要件","ttl":"課税標準","sub":"（課税標準の特例を除く）","rank":"","secs":[{"n":"〔1〕","h":"土地又は家屋の課税標準","st":2,"ref":"法349","t":"","items":[{"mk":"⑴","h":"概要","ref":"","st":0,"t":"《土地》及び《家屋》についてはいわゆる《価格の据置制度》がとられており、《基準年度の価格》（基準年度の賦課期日における価格）で《固定資産課税台帳》に《登録》されたものが《基準年度から第三年度までの原則的な課税標準》となる。\nただし、《基準年度の賦課期日後に地目の変換等の事情がある場合》又は《第二年度以降に新たに固定資産税を課することとなる場合》には、《比準価格》（当該土地又は家屋に類似する土地又は家屋の《基準年度の価格に比準する価格》）で《固定資産課税台帳》に《登録》されたものが《課税標準》となる。\n具体的には、次に掲げる区分に従い、それぞれ次に掲げるとおりである。","lv":1},{"mk":"⑵","h":"基準年度の賦課期日に所在する土地又は家屋","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《基準年度の課税標準》は、《基準年度の価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"《第二年度の課税標準》は、《基準年度の課税標準の基礎となった価格》で《固定資産課税台帳》に《登録》されたものとする。\nただし、第二年度の賦課期日において《地目の変換等の事情》があるため、基準年度の課税標準の基礎となった価格によることが不適当であるか又は当該市町村を通じて固定資産税の課税上著しく均衡を失すると市町村長が認める場合には、第二年度の課税標準は、《比準価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":2},{"mk":"③","h":"","ref":"","st":0,"t":"《第三年度の課税標準》は、《基準年度の課税標準の基礎となった価格》（《第二年度の課税標準が比準価格である場合には、当該比準価格》とする。《以下③において同じ》。）で《固定資産課税台帳》に《登録》されたものとする。\nただし、第三年度の賦課期日において《地目の変換等の事情》があるため、基準年度の課税標準の基礎となった価格によることが不適当であるか又は当該市町村を通じて固定資産税の課税上著しく均衡を失すると市町村長が認める場合には、第三年度の課税標準は、《比準価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":2}]},{"mk":"⑶","h":"第二年度において新たに固定資産税を課することとなる土地又は家屋","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《第二年度の課税標準》は、《比準価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"《第三年度の課税標準》は、《第二年度の課税標準の基礎となった価格》で《固定資産課税台帳》に《登録》されたものとする。\nただし、第三年度の賦課期日において《地目の変換等の事情》があるため、第二年度の課税標準の基礎となった価格によることが不適当であるか又は当該市町村を通じて固定資産税の課税上著しく均衡を失すると市町村長が認める場合には、第三年度の課税標準は、《比準価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":2}]},{"mk":"⑷","h":"第三年度において新たに固定資産税を課することとなる土地又は家屋","ref":"","st":0,"t":"《第三年度の課税標準》は、《比準価格》で《固定資産課税台帳》に《登録》されたものとする。","lv":1},{"mk":"⑸","h":"地目の変換等の事情","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"地目の変換、家屋の改築又は損壊その他これらに類する特別の事情","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"市町村の廃置分合又は境界変更","lv":2}]}]},{"n":"〔2〕","h":"償却資産の課税標準","st":2,"ref":"法349の2","t":"《償却資産の課税標準》は、《賦課期日における当該償却資産の価格》で《固定資産課税台帳》に《登録》されたものとする。","items":[]}]},{"no":"1-5","chap":"課税要件","ttl":"非課税","sub":"","rank":"","secs":[{"n":"〔1〕","h":"意義","st":0,"ref":"","t":"非課税とは、地方団体が《課税することを法律により禁止》するものである。固定資産税において非課税とされた項目については、その固定資産所在市町村の意思のいかんにかかわらず、原則として課税権を行使することができない。","items":[]},{"n":"〔2〕","h":"非課税の範囲","st":1,"ref":"","t":"","items":[{"mk":"⑴","h":"人的非課税","ref":"法348①","st":0,"t":"市町村は、《国》並びに《都道府県》、《市町村》、《特別区》、《これらの組合》、《財産区》及び《合併特例区》に対しては、《これらの者の公的な性格にかんがみ、》固定資産税を《課することができない》。","lv":1},{"mk":"⑵","h":"物的非課税","ref":"法348②","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"内容","ref":"","st":0,"t":"次に掲げる固定資産に対しては、その《固定資産の用途又は性格にかんがみ、》固定資産税を《課することができない》。","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"国並びに都道府県、市町村、特別区、これらの組合及び財産区が公用又は公共の用に供する固定資産","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"宗教法人が専らその本来の用に供する宗教法人法に規定する境内建物及び境内地","lv":3},{"mk":"(ハ)","h":"","ref":"","st":0,"t":"墓地","lv":3},{"mk":"(ニ)","h":"","ref":"","st":0,"t":"公共の用に供する道路、運河用地及び水道用地","lv":3},{"mk":"(ホ)","h":"","ref":"","st":0,"t":"保安林に係る土地","lv":3},{"mk":"(ヘ)","h":"","ref":"","st":0,"t":"その他一定のもの","lv":3}]},{"mk":"②","h":"物的非課税資産が課税される場合","ref":"","st":0,"t":"","lv":2,"items":[{"mk":"(イ)","h":"有料借り受けの所有者課税","ref":"法348②","st":0,"t":"固定資産を《有料で借り受けた者がこれを①の固定資産として使用する場合》には、当該固定資産の《所有者》に《課することができる》。","lv":3},{"mk":"(ロ)","h":"目的外使用の課税","ref":"法348③","st":0,"t":"市町村は、《①の固定資産をその目的以外の目的に使用する場合》には、これらの固定資産に対し、固定資産税を《課する》。","lv":3}]}]},{"mk":"⑶","h":"特定の法人が所有し、使用する事務所及び倉庫の非課税","ref":"法348④","st":0,"t":"市町村は、農業協同組合、健康保険組合等が《所有し、かつ、使用》する《事務所及び倉庫》に対しては、固定資産税を《課することができない》。","lv":1}]}]},{"no":"1-6","chap":"課税要件","ttl":"免税点","sub":"","rank":"","secs":[{"n":"〔1〕","h":"趣旨","st":1,"ref":"","t":"零細な課税客体まですべて課税しようとすることは、徴税事務を煩雑にする割に税収入が少なく徴税の目的をそこなうこととなる。そこで、《徴税の合理化を図るため》に設けられたものである。","items":[]},{"n":"〔2〕","h":"免税点の額","st":2,"ref":"法351","t":"市町村は、《同一の者》について、当該《市町村の区域内》においてその者が所有する土地、家屋又は償却資産の《課税標準となるべき額》が、《土地》又は《家屋》にあっては《30万円》、《償却資産》にあっては《180万円》に《満たない場合》には、固定資産税を《課することができない》。\nただし、財政上その他特別の必要がある場合には、当該市町村の《条例の定め》るところによって、その額がそれぞれ30万円又は180万円に《満たないとき》であっても、固定資産税を《課することができる》。","items":[]},{"n":"〔3〕","h":"免税点の判定","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"免税点の判定の基礎となる課税標準となるべき額とは、一の所有者に係る土地、家屋又は償却資産の《それぞれの合計額》をいう。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"課税標準の特例の適用を受ける固定資産、税負担の調整措置等の適用を受ける土地については、《実際の課税標準となるべき額》により免税点の判定を行う。","lv":1},{"mk":"⑶","h":"","ref":"","st":0,"t":"都の特別区及び政令指定都市の区の区域については、その《区域内に所在するものごと》に免税点の判定を行う。","lv":1},{"mk":"⑷","h":"","ref":"","st":0,"t":"共有物については、それぞれの共有者が他に固定資産を所有している場合であっても、その《共有物を別の人格が所有しているもの》として免税点の判定を行う。","lv":1},{"mk":"⑸","h":"","ref":"","st":0,"t":"市町村には、一所有者の所有する土地又は家屋に関する事項を《各所有者ごとにまとめて記載》した《土地名寄帳》及び《家屋名寄帳》を備えることが義務づけられており、土地又は家屋の免税点の判定はこの帳簿に基づいて行われる。\nまた、償却資産については、所有者から提出された申告書に基づき、《各所有者ごとに償却資産課税台帳が作成》されるため、免税点の判定は償却資産課税台帳に基づいて行われる。","lv":1},{"mk":"⑹","h":"","ref":"","st":0,"t":"区分所有家屋については、《区分所有家屋全体の課税標準となるべき額》によって免税点の判定が行われ、区分所有者ごとに行われるものではない。また、《特定共用土地》についても《同様》である。","lv":1}]}]},{"no":"1-7","chap":"課税要件","ttl":"税率","sub":"","rank":"","secs":[{"n":"〔1〕","h":"市町村における税率","st":0,"ref":"法350","t":"","items":[{"mk":"⑴","h":"税率","ref":"","st":2,"t":"固定資産税の《標準税率は、100分の1.4》とする。","lv":1},{"mk":"⑵","h":"特定納税義務者の意見の聴取","ref":"","st":1,"t":"市町村は、《特定納税義務者》がある場合において、固定資産税の《税率を定め》、又は《これを変更して100分の1.7を超える税率で固定資産税を課するとき》は、当該市町村の議会において、《当該特定納税義務者の意見を聴く》ものとする。","lv":1}]},{"n":"〔2〕","h":"道府県における税率","st":1,"ref":"法741","t":"《大規模の償却資産》に対して《道府県》が課する固定資産税の《標準税率は、100分の1.4》とする。","items":[]},{"n":"〔3〕","h":"標準税率","st":1,"ref":"法1①五","t":"標準税率とは、地方団体が課税する場合に《通常よるべき税率》で、その財政上その他の《必要がある場合には、これによることを要しない税率》をいい、総務大臣が地方交付税の額を定める際に《基準財政収入額の算定の基礎として用いる税率》をいう。","items":[]}]},{"no":"2-1","chap":"課税標準の決定手続","ttl":"申告","sub":"","rank":"","secs":[{"n":"〔1〕","h":"償却資産に係る申告","st":0,"ref":"","t":"","items":[{"mk":"⑴","h":"趣旨","ref":"","st":1,"t":"償却資産については《登記簿をもって課税客体等を把握することができない》ため、その所有者に、次の様な申告義務を課している。","lv":1},{"mk":"⑵","h":"一般の償却資産","ref":"法383","st":2,"t":"固定資産税の納税義務がある償却資産の《所有者》（総務大臣指定資産の所有者及び大規模の償却資産の所有者を除く。）《は》、毎年1月1日現在における当該償却資産について、次の事項を《1月31日まで》に、当該償却資産の所在地の《市町村長に申告》しなければならない。\n\t① 《所在》　② 《種類》　③ 《数量》　④ 《取得時期》\n\t⑤ 《取得価額》　⑥ 《耐用年数》　⑦ 《見積価額》\n\t⑧ その他《償却資産課税台帳の登録》及び当該償却資産の《価格の決定に必要な事項》","lv":1},{"mk":"⑶","h":"大規模の償却資産","ref":"法745①","st":2,"t":"《大規模の償却資産》に係る申告については、⑵の規定中、「市町村長」とあるのは「道府県知事」と《読み替えて準用》する。","lv":1},{"mk":"⑷","h":"総務大臣指定資産","ref":"法394","st":2,"t":"固定資産税の納税義務がある《総務大臣指定資産の所有者は》、毎年1月1日現在における当該固定資産について、次の事項を《1月31日まで》に、《道府県知事》（《関係市町村が二以上の道府県に係るときは、総務大臣》。）《に申告》しなければならない。\n\t① 《固定資産課税台帳に登録されるべき事項》及び《記載又は記録をされている事項》\n\t② その他固定資産の《評価に必要な事項》","lv":1},{"mk":"⑸","h":"所有権留保付売買の場合の償却資産の申告","ref":"","st":1,"t":"償却資産に係る売買があった場合に、《売主が当該償却資産の所有権を留保しているとき》は、当該償却資産は《売主及び買主の共有物とみなされ》、売主及び買主が《連帯納税義務を負う》。\nただし、実際の賦課徴収については、社会の納税意識に合致するよう《原則として買主に対して課税》するものとされており、《当該償却資産の申告》についても、《原則として買主》が行うものとされている。","lv":1}]},{"n":"〔2〕","h":"住宅用地に係る申告","st":0,"ref":"","t":"","items":[{"mk":"⑴","h":"趣旨","ref":"","st":1,"t":"土地については原則として申告義務は課されていないが、《住宅用地については課税標準の特例措置が講じられており》、必要な事項を把握するために次の様な申告制度が設けられている。","lv":1},{"mk":"⑵","h":"住宅用地に係る申告","ref":"法384","st":2,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《市町村長は》、《住宅用地の所有者に》、当該市町村の《条例の定め》るところにより、当該年度の賦課期日現在における当該住宅用地について、次の事項を《申告させることができる》。\n\t(イ) その《所在》及び《面積》\n\t(ロ) その上に存する《家屋の床面積》及び《用途》\n\t(ハ) その上に存する《住居の数》\n\t(ニ) その他《固定資産税の賦課徴収に関し必要な事項》\n《ただし》、前年度の賦課期日における住宅用地の所有者が《引き続き当該住宅用地を所有》し、《かつ》、その《申告すべき事項に異動がない》場合は、《この限りでない》。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"《市町村長は》、当該年度の賦課期日において住宅用地から《住宅用地以外の土地への変更》があり、《かつ》、当該土地の所有者が前年度の賦課期日から《引き続き当該土地を所有》している場合には、《当該土地の所有者に》、当該市町村の《条例の定め》るところにより、その旨を《申告させることができる》。","lv":2}]}]},{"n":"〔3〕","h":"現所有者に係る申告","st":0,"ref":"","t":"","items":[{"mk":"⑴","h":"趣旨","ref":"","st":1,"t":"所有者が死亡した場合における現に所有している者については、《その特定に多大な労力を要する場合もあり》、所有者情報の円滑な把握を図るために次の様な申告制度が設けられている。","lv":1},{"mk":"⑵","h":"現所有者に係る申告","ref":"法384の3","st":2,"t":"《市町村長は》、その市町村内の土地又は家屋について、登記簿又は土地補充課税台帳若しくは家屋補充課税台帳に所有者として登記又は登録がされている個人が死亡している場合における当該土地又は家屋を所有している者（以下「《現所有者》」という。）《に》、当該市町村の《条例の定め》るところにより、《現所有者であることを知った日の翌日から3月を経過した日以後の日まで》に、次の事項を《申告させることができる》。\n\t① 現所有者の《住所》及び《氏名》又は《名称》\n\t② その他《固定資産税の賦課徴収に関し必要な事項》","lv":1}]},{"n":"〔4〕","h":"災害等による申告期限の延長","st":1,"ref":"法20の5の2","t":"《地方団体の長は》、災害その他やむを得ない理由により、《定められた期限までに、申告することができない》と認めるときは、当該地方団体の《条例の定め》るところにより、《申告期限を延長》することができる。","items":[]},{"n":"〔5〕","h":"罰則規定","st":1,"ref":"法385、法386、法395、法745①","t":"申告すべき者が申告すべき事項について《正当な事由がなく》て《申告をしなかった》場合又は《虚偽の申告をした》場合には、一定の《罰則規定が適用》される。","items":[]}]},{"no":"2-2","chap":"課税標準の決定手続","ttl":"固定資産評価員","sub":"","rank":"","secs":[{"n":"〔1〕","h":"設置及び選任","st":2,"ref":"法404、法405","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"市町村長の指揮を受けて《固定資産を適正に評価》し、かつ、市町村長が行う《価格の決定を補助》するため、《市町村に》、固定資産評価員を《設置》する。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"固定資産評価員の数は、《評価の適正統一》を期する上から《1人》とする。","lv":1},{"mk":"⑶","h":"","ref":"","st":0,"t":"固定資産評価員は、《固定資産の評価に関する知識及び経験を有する者》のうちから、市町村長が、当該《市町村の議会の同意を得て》、《選任》する。","lv":1},{"mk":"⑷","h":"","ref":"","st":0,"t":"《二以上の市町村の長》は、当該《市町村の議会の同意を得て》、その協議によって協同して《同一の者》を当該各市町村の固定資産評価員に《選任》することができる。この場合の選任には、《⑶の議会の同意を要しない》。","lv":1},{"mk":"⑸","h":"","ref":"","st":0,"t":"市町村は、固定資産税を課される《固定資産が少ない場合》には、《固定資産評価員を設置しないで》、固定資産評価員の職務を《市町村長》に行わせることができる。","lv":1},{"mk":"⑹","h":"","ref":"","st":0,"t":"市町村長は、《必要があると認める場合》には、固定資産の評価に関する知識及び経験を有する者のうちから、《固定資産評価補助員を選任》して、固定資産評価員の職務を《補助》させることができる。","lv":1}]},{"n":"〔2〕","h":"兼職禁止等","st":1,"ref":"法406","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産評価員は、次に掲げる職を《兼ねることができない》。\n\t① 《国会議員》及び《地方団体の議会の議員》\n\t② 《農業委員会の委員》\n\t③ 《固定資産評価審査委員会の委員》","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《固定資産評価員は、当該市町村に対して請負をする者》及びその支配人その他一定の者《であることができない》。","lv":1}]},{"n":"〔3〕","h":"欠格事項","st":1,"ref":"法407","t":"《破産者で復権を得ない者》その他一定の者は、《固定資産評価員であることができない》。","items":[]},{"n":"〔4〕","h":"職務","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"実地調査","ref":"法408","st":0,"t":"市町村長は、《固定資産評価員又は固定資産評価補助員》に当該市町村所在の固定資産の状況を《毎年少なくとも1回、実地に調査》させなければならない。","lv":1},{"mk":"⑵","h":"評価","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"土地又は家屋","ref":"","st":0,"t":"","lv":2,"items":[{"mk":"(イ)","h":"通常の場合","ref":"法409①、法附則17の2③、④","st":0,"t":"《固定資産評価員は》、実地調査の結果に基づいて当該市町村に所在する《土地》又は《家屋》の評価をする場合には、当該土地又は家屋の《基準年度の価格》又は《比準価格》によって《評価》をしなければならない。\nただし、《法附則17の2の規定の適用を受ける土地》については、《修正価格》によって《評価》をしなければならない。","lv":3},{"mk":"(ロ)","h":"通知価格がある場合","ref":"法409②","st":0,"t":"《固定資産評価員は》、(イ)によって《土地》又は《家屋》の評価をする場合に、《道府県知事が不動産取得税の規定によって》当該土地又は家屋の所在地の《市町村長に通知した価格があるとき》は、当該《通知価格》に基づいて《評価》をしなければならない。\nただし、当該土地又は家屋について地目の変換、家屋の改築又は損壊その他特別の事情があるため、当該《通知価格により難い場合はこの限りでない》。","lv":3}]},{"mk":"②","h":"償却資産","ref":"法409③","st":0,"t":"《固定資産評価員は》、実地調査の結果に基づいて当該市町村に所在する《償却資産》の評価をする場合には、当該償却資産の《賦課期日における価格》によって《評価》をしなければならない。","lv":2}]},{"mk":"⑶","h":"評価調書の提出","ref":"法409④","st":0,"t":"《固定資産評価員は》、⑵により評価をした場合には、遅滞なく、《評価調書を作成し、市町村長に提出》しなければならない。","lv":1}]}]},{"no":"2-3","chap":"課税標準の決定手続","ttl":"評価及び価格の決定と固定資産課税台帳への登録","sub":"","rank":"","secs":[{"n":"〔1〕","h":"一般の固定資産の場合","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"実地調査","ref":"法408","st":0,"t":"市町村長は、《固定資産評価員又は固定資産評価補助員》に当該市町村所在の固定資産の状況を《毎年少なくとも1回、実地に調査》させなければならない。","lv":1},{"mk":"⑵","h":"評価","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"土地又は家屋","ref":"","st":0,"t":"","lv":2,"items":[{"mk":"(イ)","h":"通常の場合","ref":"法409①、法附則17の2③、④","st":0,"t":"《固定資産評価員は》、実地調査の結果に基づいて当該市町村に所在する《土地》又は《家屋》の評価をする場合には、当該土地又は家屋の《基準年度の価格》又は《比準価格》によって《評価》をしなければならない。\nただし、《法附則17の2の規定の適用を受ける土地》については、《修正価格》によって《評価》をしなければならない。","lv":3},{"mk":"(ロ)","h":"通知価格がある場合","ref":"法409②","st":0,"t":"《固定資産評価員は》、(イ)によって《土地》又は《家屋》の評価をする場合に、《道府県知事が不動産取得税の規定によって》当該土地又は家屋の所在地の《市町村長に通知した価格があるとき》は、当該《通知価格》に基づいて《評価》をしなければならない。\nただし、当該土地又は家屋について地目の変換、家屋の改築又は損壊その他特別の事情があるため、当該《通知価格により難い場合はこの限りでない》。","lv":3}]},{"mk":"②","h":"償却資産","ref":"法409③","st":0,"t":"《固定資産評価員は》、実地調査の結果に基づいて当該市町村に所在する《償却資産》の評価をする場合には、当該償却資産の《賦課期日における価格》によって《評価》をしなければならない。","lv":2}]},{"mk":"⑶","h":"評価調書の提出","ref":"法409④","st":0,"t":"《固定資産評価員は》、⑵により評価をした場合には、遅滞なく、《評価調書を作成し、市町村長に提出》しなければならない。","lv":1},{"mk":"⑷","h":"価格等の決定","ref":"法410①、法403①、法附則17の2⑤、⑥","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《市町村長は》、評価調書を受理した場合には、これに基づいて固定資産の《価格等を毎年3月31日まで》に《決定》しなければならない。\nただし、災害その他特別の事情がある場合には、《4月1日以後に決定》することができる。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"市町村長は、《固定資産評価基準》及び《修正基準》によって固定資産の《価格を決定》しなければならない。","lv":2}]},{"mk":"⑸","h":"固定資産課税台帳への登録、公示","ref":"法411①、②","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《市町村長は》、固定資産の価格等を決定した場合には、直ちに、当該固定資産の《価格等》を固定資産課税台帳に《登録》しなければならない。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"《市町村長は》、①によって固定資産課税台帳に登録すべき固定資産の価格等のすべてを登録した場合には、直ちに、その旨を《公示》しなければならない。","lv":2}]},{"mk":"⑹","h":"宅地の標準的な価格の閲覧","ref":"法410②","st":0,"t":"《市町村長は》、固定資産の価格等を決定した場合には、遅滞なく、《地域ごとの宅地の標準的な価格を記載した書面》を《一般の閲覧》に供しなければならない。","lv":1}]},{"n":"〔2〕","h":"大規模の償却資産の場合","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"評価、決定、通知","ref":"法743①、法745①","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《道府県知事は》、《指定》した大規模の償却資産については、その指定した日の属する年の翌年以降、毎年1月1日現在における時価による《評価》を行った後、価格等を《決定》し、《決定した価格等》及び《道府県の課税標準となるべき額》を《毎年3月31日まで》に《納税義務者》及び当該償却資産の所在地の《市町村長》に《通知》しなければならない。\nただし、災害その他特別の事情がある場合には、《4月1日以後に通知》することができる。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"道府県知事は、《固定資産評価基準》によって大規模の償却資産の《価格を決定》しなければならない。","lv":2}]},{"mk":"⑵","h":"固定資産課税台帳への登録","ref":"法400の2①","st":0,"t":"《市町村長は》、⑴の通知を受けた場合には、遅滞なく、当該《通知に係る償却資産の価格等》及び《市町村の課税標準となるべき額》を固定資産課税台帳に《登録》しなければならない。","lv":1}]},{"n":"〔3〕","h":"総務大臣指定資産の場合","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"評価、決定、配分、通知","ref":"法389①、法393①、法附則17の2⑤、⑥","st":0,"t":"《道府県知事》（《関係市町村が二以上の道府県に係るときは、総務大臣》。）《は》、総務大臣指定資産について、《固定資産評価基準》及び《修正基準》によって、一般の固定資産の例によって《評価》を行った後、総務省令で定めるところにより、当該《固定資産が所在するものとされる市町村》及びその《価格等を決定》し、決定した価格等を当該市町村に《配分》し、《毎年3月31日まで》に当該《市町村の長》及び《所有者》に《通知》しなければならない。\nただし、災害その他特別の事情がある場合には、《4月1日以後に通知》することができる。","lv":1},{"mk":"⑵","h":"固定資産課税台帳への登録","ref":"法389②","st":0,"t":"《市町村長は》、⑴の通知を受けた場合には、遅滞なく、当該《市町村に配分された固定資産の価格等》を固定資産課税台帳に《登録》しなければならない。","lv":1}]}]},{"no":"3-1","chap":"修正手続","ttl":"価格等の未登録・未決定・重大な錯誤を発見した場合","sub":"","rank":"","secs":[{"n":"〔1〕","h":"一般の固定資産","st":2,"ref":"法417①","t":"《市町村長は》、固定資産の価格等のすべてを登録した旨の《公示の日以後》に固定資産の《価格等が登録されていないこと》又は《登録された価格等に重大な錯誤があること》を《発見》した場合には、直ちに固定資産課税台帳に登録された類似の固定資産の価格と均衡を失しないように《価格等を決定》し、又は《決定された価格等を修正》して、これを固定資産課税台帳に《登録》しなければならない。この場合、市町村長は、遅滞なく、その旨を《納税義務者》に《通知》しなければならない。","items":[]},{"n":"〔2〕","h":"総務大臣指定資産","st":2,"ref":"法417②、③","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《道府県知事》又は《総務大臣は》、《配分通知を市町村長へした後》に固定資産の《価格等が決定されていないこと》又は《決定された価格等に重大な錯誤があること》を《発見》した場合には、直ちに、類似の固定資産の価格と均衡を失しないように《価格等を決定》し、又は《決定された価格等を修正》するとともに、当該決定又は修正に係る《固定資産が所在するものとされる市町村を決定》し、及び当該決定又は修正に係る《価格等を当該市町村に配分》し、その《配分に係る固定資産》及びその《配分した価格等》を当該《市町村の長》及び《所有者》に《通知》しなければならない。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《市町村長は》、⑴の通知を受けた場合には、遅滞なく、当該《市町村に配分された固定資産の価格等》を固定資産課税台帳に《登録》又は《修正して登録》しなければならない。","lv":1}]},{"n":"〔3〕","h":"大規模の償却資産","st":2,"ref":"法743②、法400の2①","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《道府県知事は》、大規模の償却資産について、その決定した《価格等に重大な錯誤があること》を《発見》した場合には、直ちに、当該《価格等を修正》し、遅滞なく、《修正した価格等》及び《道府県の課税標準となるべき額》を《納税義務者》及び当該償却資産の所在地の《市町村長》に《通知》しなければならない。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《市町村長は》、⑴の通知を受けた場合には、遅滞なく、当該《通知に係る償却資産の価格等》及び《市町村の課税標準となるべき額》を固定資産課税台帳に《修正して登録》しなければならない。","lv":1}]}]},{"no":"3-2","chap":"修正手続","ttl":"価格の修正に関する道府県知事の勧告","sub":"","rank":"","secs":[{"n":"〔1〕","h":"概要調書の送付","st":2,"ref":"法418","t":"《市町村長は》、《固定資産の価格等を決定》した場合には、その結果の《概要調書を作成》し、《毎年4月中に道府県知事に送付》しなければならない。\nただし、災害その他特別の事情がある場合において、《4月1日以後に価格等を決定》したときは、その《決定した日から1月以内に送付》しなければならない。","items":[]},{"n":"〔2〕","h":"道府県知事の修正勧告","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"勧告","ref":"法419①、法附則17の2⑤、⑥","st":0,"t":"《道府県知事は》、市町村における固定資産の《価格の決定》が《固定資産評価基準及び修正基準によって行われていない》と認める場合には、当該《市町村の長》に対し、固定資産課税台帳に登録された《価格を修正して登録するよう》に《勧告》するものとする。","lv":1},{"mk":"⑵","h":"市町村長の措置","ref":"法419②～④、⑥、⑧、法420、法421","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"修正する必要がある場合","ref":"","st":0,"t":"","lv":2,"items":[{"mk":"(イ)","h":"価格等の修正、登録","ref":"","st":0,"t":"《道府県知事の勧告を受けた市町村長は》、固定資産の価格等を《修正する必要がある場合》には、遅滞なく、その価格等を《修正して登録》しなければならない。","lv":3},{"mk":"(ロ)","h":"公示","ref":"","st":0,"t":"《市町村長は》、(イ)の場合には、直ちに、その旨を《公示》しなければならない。","lv":3},{"mk":"(ハ)","h":"縦覧","ref":"","st":0,"t":"","lv":3,"items":[{"mk":"㋑","h":"縦覧帳簿の作成","ref":"","st":0,"t":"《市町村長は》、(イ)によって《土地》又は《家屋》の《価格等を修正して登録》した場合には、直ちに、《縦覧帳簿を作成》しなければならない。","lv":4},{"mk":"㋺","h":"縦覧","ref":"","st":0,"t":"《市町村長は》、㋑によって縦覧帳簿を作成した場合には、その《作成の日から20日以上の期間》、その《指定する場所》において、《土地価格等縦覧帳簿》若しくはその写しを《当該市町村内に所在する土地》に対して課する固定資産税の《納税者》の《縦覧》に供し、又は《家屋価格等縦覧帳簿》若しくはその写しを《当該市町村内に所在する家屋》に対して課する固定資産税の《納税者》の《縦覧》に供しなければならない。\nなお、市町村長は、縦覧の《場所》及び《期間》を、あらかじめ《公示》しなければならない。","lv":4}]},{"mk":"(ニ)","h":"賦課額の更正","ref":"","st":0,"t":"《市町村長は》、(イ)の場合には、固定資産税の賦課後であっても、修正した価格等に基づいて、既に決定した《賦課額を更正》しなければならない。","lv":3},{"mk":"(ホ)","h":"概要調書の送付","ref":"","st":0,"t":"《市町村長は》、(イ)の場合には、《新たに概要調書を作成》して、《勧告を受けた日から40日以内》に、《道府県知事に送付》しなければならない。","lv":3}]},{"mk":"②","h":"修正する必要がない場合","ref":"","st":0,"t":"《道府県知事の勧告を受けた市町村長は》、固定資産の価格等を《修正する必要がない場合》には、その《勧告を受けた日から20日以内》に、その旨を《道府県知事に報告》しなければならない。","lv":2}]},{"mk":"⑶","h":"総務大臣に対する概要調書の送付","ref":"法422","st":0,"t":"《道府県知事は》、すべての概要調書又は市町村長の報告に基づいて、かつ、すべての概要調書の送付及び市町村長の報告を受けた後、《1月以内》に、《道府県内》の固定資産の価格等の《概要調書を作成》して、《総務大臣に送付》しなければならない。","lv":1}]},{"n":"〔3〕","h":"価格の修正に関する総務大臣の指示","st":1,"ref":"法422の2①、③、法附則17の2⑤、⑥","t":"","items":[{"mk":"⑴","h":"指示","ref":"","st":0,"t":"《総務大臣は》、市町村における固定資産の《価格の決定》が《固定資産評価基準及び修正基準によって行われていない》と認める場合には、《道府県知事に対し》、当該《市町村の長》に《修正勧告をするよう》に《指示》するものとする。","lv":1},{"mk":"⑵","h":"道府県知事の措置報告","ref":"","st":0,"t":"《総務大臣の指示を受けた道府県知事は》、当該《指示を受けた日から30日以内》に、当該指示に基づいてした措置について《総務大臣に報告》しなければならない。","lv":1}]}]},{"no":"4-1","chap":"固定資産課税台帳","ttl":"固定資産課税台帳の登録事項","sub":"","rank":"","secs":[{"n":"〔1〕","h":"固定資産課税台帳の定義","st":2,"ref":"法341九、法380①","t":"固定資産課税台帳とは、《土地課税台帳》、《土地補充課税台帳》、《家屋課税台帳》、《家屋補充課税台帳》及び《償却資産課税台帳》を総称するものであり、市町村は、《固定資産の状況》及び課税標準である《固定資産の価格を明らかにするため》、これを備えなければならない。","items":[]},{"n":"〔2〕","h":"意義及び登録事項","st":2,"ref":"法341十～十四、法381①～⑥、法附則15の5、法附則28","t":"","items":[{"mk":"⑴","h":"土地課税台帳","ref":"","st":0,"t":"《登記簿に登記されている土地》について、次の事項を登録した帳簿をいう。\n\t① 不動産登記法に掲げる《登記事項》\n\t② 《所有権》、《質権》及び《百年より長い存続期間の定めのある地上権》の《登記名義人》の住所及び氏名又は名称\n\t③ 《現に所有している者》又は《所有者とみなされる者》の住所及び氏名又は名称\n\t④ 《基準年度の価格》又は《比準価格》\n\t⑤ 課税標準の特例の適用を受ける土地については、《価格に特例率を乗じた額》\n\t⑥ 税負担の調整措置等の適用を受ける土地については、《実際の課税標準となるべき額》\n\t⑦ 新たに固定資産税を課されることとなる場合又は地目の変換等がある場合には、その《比準課税標準額》\n\t⑧ 法附則17の2の規定の適用を受ける土地については、《修正価格》及びその旨を明らかにする《表示》","lv":1},{"mk":"⑵","h":"土地補充課税台帳","ref":"","st":0,"t":"《登記簿に登記されていない土地》で固定資産税を課することができるものについて、次の事項を登録した帳簿をいう。\n\t① 《所有者》の住所及び氏名又は名称\n\t② その《所在》、《地番》、《地目》、《地積》\n\t③ 《⑴④から⑧》の事項","lv":1},{"mk":"⑶","h":"家屋課税台帳","ref":"","st":0,"t":"《登記簿に登記されている家屋》（区分所有家屋の専有部分が登記簿に登記されている場合には、《当該区分所有家屋》とする。）について、次の事項を登録した帳簿をいう。\n\t① 不動産登記法に掲げる《登記事項》\n\t② 《所有権の登記名義人》の住所及び氏名又は名称\n\t③ 《現に所有している者》又は《所有者とみなされる者》の住所及び氏名又は名称\n\t④ 《基準年度の価格》又は《比準価格》\n\t⑤ 課税標準の特例の適用を受ける家屋については、《価格に特例率を乗じた額》","lv":1},{"mk":"⑷","h":"家屋補充課税台帳","ref":"","st":0,"t":"《登記簿に登記されている家屋以外の家屋》で固定資産税を課することができるものについて、次の事項を登録した帳簿をいう。\n\t① 《所有者》の住所及び氏名又は名称\n\t② その《所在》、《家屋番号》、《種類》、《構造》、《床面積》\n\t③ 《⑶④、⑤》の事項","lv":1},{"mk":"⑸","h":"償却資産課税台帳","ref":"","st":0,"t":"償却資産について、次の事項を登録した帳簿をいう。\n\t① 《所有者》（《信託償却資産》及び《特定附帯設備》の場合は《みなし所有者》）の住所及び氏名又は名称\n\t② その《所在》、《種類》、《数量》及び《価格》\n\t③ 課税標準の特例の適用を受ける償却資産については、《価格に特例率を乗じた額》\n\t④ 《大規模の償却資産》については、《市町村の課税標準となるべき額》","lv":1}]},{"n":"〔3〕","h":"みなす土地補充課税台帳","st":1,"ref":"法381⑧","t":"《土地区画整理事業又は土地改良事業の施行に係る土地》について、《みなし所有者に対して固定資産税を課する場合》には、市町村長は、次の事項を《別紙に登録》し、これを仮換地等若しくは換地に対応する従前の土地又は仮使用地若しくは保留地が登録されている《土地課税台帳等に添付》しなければならず、この別紙を《土地補充課税台帳とみなす》。\n\t① 《みなし所有者》の住所及び氏名又は名称\n\t② その《所在》、《地目》、《地積》\n\t③ 《〔2〕⑴④から⑧》の事項","items":[]},{"n":"〔4〕","h":"電磁的記録の備付け","st":1,"ref":"法380②、法381⑨","t":"市町村は、固定資産課税台帳の備付けを《電磁的記録の備付け》をもって行うことができる。\nまた、〔3〕の別紙の作成についても、同様である。","items":[]}]},{"no":"5-1","chap":"閲覧と縦覧","ttl":"固定資産課税台帳の閲覧制度","sub":"","rank":"","secs":[{"n":"〔1〕","h":"固定資産課税台帳の閲覧","st":2,"ref":"法382の2①、令52の14","t":"《市町村長は》、次の《⑴に掲げる者》の求めに応じ、固定資産課税台帳のうちこれらの者に係る次の《⑵に掲げる固定資産》に関する事項が記載をされている部分又はその写しを《これらの者の閲覧》に供しなければならない。\n\t⑴ 固定資産税の《納税義務者》　→　⑵ 《納税義務》に係る固定資産\n\t⑴ 土地について《賃借権等を有する者》　→　⑵ 《権利の目的》である土地\n\t⑴ 家屋について《賃借権等を有する者》　→　⑵ 《権利の目的》である家屋及び《その敷地である土地》\n\t⑴ 固定資産の《処分をする権利を有する者》　→　⑵ 《権利の目的》である固定資産\nただし、《当該部分に記載をされている住所が明らかにされること》により人の生命又は身体に危害を及ぼすおそれがあると認められる場合その他当該部分又はその写しを閲覧に供すること《が適当でないと認められる場合には、当該部分に総務省令で定める措置を講じたもの》又はその写しを《閲覧》に供することが《できる》。","items":[]},{"n":"〔2〕","h":"名寄帳の閲覧","st":2,"ref":"法387③","t":"《市町村長は、納税義務者から固定資産課税台帳の閲覧の求めがあったとき》は、土地名寄帳又は家屋名寄帳（以下「名寄帳」という。）に《固定資産課税台帳の登録事項と同一の事項が記載をされている場合に限り》、〔1〕により閲覧に供するものとされる固定資産課税台帳又はその写しに代えて、《名寄帳》又はその写しを当該《納税義務者の閲覧》に供することが《できる》。","items":[]},{"n":"〔3〕","h":"閲覧の特例","st":1,"ref":"法382の4","t":"固定資産課税台帳又は名寄帳に《記載をされている住所が不動産登記法に規定する申出を行った者の住所であるときは、》当該固定資産課税台帳又は名寄帳に《当該住所に代わるものとして総務省令で定める事項を記載したもの》又はその写しを《閲覧》に供しなければならない。","items":[]},{"n":"〔4〕","h":"電磁的記録の備付け","st":1,"ref":"法380②、法382の2①、法382の4、法387②、③","t":"市町村は、固定資産課税台帳又は名寄帳の備付けを《電磁的記録の備付け》をもって行うことができる。\nこの場合、市町村長は、固定資産課税台帳又は名寄帳に記録をされている事項を記載した《書類を閲覧》に供することとなる。\nなお、《〔1〕ただし書の規定による場合》又は《〔3〕の規定による場合》には、それぞれ《当該規定によるもの》に記録をされている事項を記載した《書類を閲覧》に供することとなる。","items":[]},{"n":"〔5〕","h":"映像面表示による閲覧","st":1,"ref":"法382の2②、法382の4、法387④","t":"市町村長は、固定資産課税台帳若しくはその写し又は名寄帳若しくはその写しを閲覧に供する場合には、固定資産課税台帳又は名寄帳に記載又は記録をされている事項を《映像面に表示して閲覧》に供することができる。\nなお、《〔1〕ただし書の規定による場合》又は《〔3〕の規定による場合》についても、《同様》とする。","items":[]}]},{"no":"5-2","chap":"閲覧と縦覧","ttl":"縦覧帳簿の縦覧制度","sub":"","rank":"","secs":[{"n":"〔1〕","h":"趣旨","st":2,"ref":"法416①","t":"《納税者が》、その納付すべき当該年度の固定資産税に係る《土地》又は《家屋》について土地課税台帳等又は家屋課税台帳等に登録された《価格と》当該土地又は家屋が所在する市町村内の《他の土地又は家屋の価格とを比較》することができるよう縦覧制度が設けられている。","items":[]},{"n":"〔2〕","h":"一般的な縦覧","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"縦覧帳簿の作成","ref":"法415①","st":0,"t":"《市町村長は》、次の事項を記載した《土地価格等縦覧帳簿》及び《家屋価格等縦覧帳簿》（以下「縦覧帳簿」という。）《を、毎年3月31日まで》に《作成》しなければならない。\nただし、災害その他特別の事情がある場合には、《4月1日以後に作成》することができる。","lv":1,"items":[{"mk":"①","h":"土地価格等縦覧帳簿","ref":"","st":0,"t":"土地課税台帳等に登録された土地の《所在》、《地番》、《地目》、《地積》及び《当該年度の価格》","lv":2},{"mk":"②","h":"家屋価格等縦覧帳簿","ref":"","st":0,"t":"家屋課税台帳等に登録された家屋の《所在》、《家屋番号》、《種類》、《構造》、《床面積》及び《当該年度の価格》","lv":2}]},{"mk":"⑵","h":"一般的な縦覧","ref":"法416①、③","st":0,"t":"《市町村長は》、《毎年4月1日から》、《4月20日》又は当該年度の《最初の納期限の日》の《いずれか遅い日以後の日までの間》、その《指定する場所》において、《土地価格等縦覧帳簿》又はその写しを《当該市町村内に所在する土地》に対して課する固定資産税の《納税者》の《縦覧》に供し、かつ、《家屋価格等縦覧帳簿》又はその写しを《当該市町村内に所在する家屋》に対して課する固定資産税の《納税者》の《縦覧》に供しなければならない。\nただし、災害その他特別の事情がある場合には、《4月2日以後の日から》、《当該日から20日を経過した日》又は当該年度の《最初の納期限の日》の《いずれか遅い日以後の日までの間》を縦覧期間とすることができる。\nなお、市町村長は、縦覧の《場所》及び《期間》を、あらかじめ《公示》しなければならない。","lv":1}]},{"n":"〔3〕","h":"勧告に基づく縦覧","st":1,"ref":"","t":"","items":[{"mk":"⑴","h":"縦覧帳簿の作成","ref":"法419④","st":0,"t":"《市町村長は》、道府県知事の勧告によって《土地》又は《家屋》の《価格等を修正して登録》した場合には、直ちに、《縦覧帳簿を作成》しなければならない。","lv":1},{"mk":"⑵","h":"勧告に基づく縦覧","ref":"法419⑥、⑧","st":0,"t":"《市町村長は》、⑴によって縦覧帳簿を作成した場合には、その《作成の日から20日以上の期間》、その《指定する場所》において、《土地価格等縦覧帳簿》若しくはその写しを《当該市町村内に所在する土地》に対して課する固定資産税の《納税者》の《縦覧》に供し、又は《家屋価格等縦覧帳簿》若しくはその写しを《当該市町村内に所在する家屋》に対して課する固定資産税の《納税者》の《縦覧》に供しなければならない。\nなお、市町村長は、縦覧の《場所》及び《期間》を、あらかじめ《公示》しなければならない。","lv":1}]},{"n":"〔4〕","h":"電磁的記録の作成","st":1,"ref":"法415②、法416①、法419⑤、⑥","t":"市町村長は、縦覧帳簿の作成を《電磁的記録の作成》をもって行うことができる。\nこの場合、市町村長は、縦覧帳簿に記録をされている事項を記載した《書類を縦覧》に供することとなる。","items":[]},{"n":"〔5〕","h":"映像面表示による縦覧","st":1,"ref":"法416②、法419⑦","t":"市町村長は、縦覧帳簿又はその写しを縦覧に供する場合には、縦覧帳簿に記載又は記録をされている事項を《映像面に表示して縦覧》に供することができる。","items":[]}]},{"no":"6-1","chap":"不服処理の手続","ttl":"固定資産評価審査委員会","sub":"","rank":"","secs":[{"n":"〔1〕","h":"設置","st":2,"ref":"法423①","t":"固定資産課税台帳に登録された《価格に関する不服を審査決定するため》に、《市町村に》、固定資産評価審査委員会を《設置》する。","items":[]},{"n":"〔2〕","h":"定数","st":2,"ref":"法423②","t":"固定資産評価審査委員会の《委員の定数は、3人以上》とし、当該市町村の《条例で定める》。","items":[]},{"n":"〔3〕","h":"選任","st":2,"ref":"法423③～⑤","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産評価審査委員会の委員は、《当該市町村の住民》、《市町村税の納税義務がある者》又は《固定資産の評価について学識経験を有する者》のうちから、当該《市町村の議会の同意を得て》、《市町村長が選任》する。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"市町村長は、《委員が欠けた場合》には、遅滞なく、《補欠の委員を選任》しなければならない。この場合、《当該市町村の議会が閉会中であるとき》は、市町村長は、《議会の同意を得ないで補欠委員を選任することができる》が、その際は、《選任後最初の議会において事後の承認》を得なければならない。\nなお、《事後の承認を得ることができないとき》は、市町村長は、その委員を《罷免》しなければならない。","lv":1}]},{"n":"〔4〕","h":"任期","st":2,"ref":"法423⑥","t":"固定資産評価審査委員会の委員の《任期は、3年》とする。\nただし、補欠の委員の任期は、《前任者の残任期間》とする。","items":[]},{"n":"〔5〕","h":"兼職禁止等","st":1,"ref":"法425","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産評価審査委員会の委員は、次に掲げる職を《兼ねることができない》。\n\t① 《国会議員》及び《地方団体の議会の議員》\n\t② 《地方団体の長》\n\t③ 《農業委員会の委員》\n\t④ 《固定資産評価員》","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《固定資産評価審査委員会の委員は、当該市町村に対して請負をする者》及びその支配人その他一定の者《であることができない》。","lv":1}]},{"n":"〔6〕","h":"欠格事項","st":1,"ref":"法426","t":"《破産者で復権を得ない者》その他一定の者は、《固定資産評価審査委員会の委員であることができない》。","items":[]},{"n":"〔7〕","h":"罷免","st":2,"ref":"法427","t":"市町村長は、固定資産評価審査委員会の委員が《心身の故障のため職務の執行ができない場合》又は《委員に職務上の義務違反その他委員たるに適しない非行がある場合》には、当該《市町村の議会の同意を得て》その《任期中》にこれを《罷免》することができる。","items":[]},{"n":"〔8〕","h":"合議体","st":2,"ref":"法428","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産評価審査委員会は、委員のうちから固定資産評価審査委員会が指定する者《3人をもって構成する合議体》で、審査の申出の事件を取り扱う。\nまた、構成委員のうち《1人を審査長》とする。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"⑴の合議体は、《構成委員の過半数の出席がなければ》、会議を開き、及び議決をすることができない。\nまた、合議体の議事は、《構成委員の過半数をもって決する》。","lv":1}]},{"n":"〔9〕","h":"職務","st":2,"ref":"法433①、⑫","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《固定資産評価審査委員会は》、審査の申出を受けた場合には、直ちにその必要と認める調査その他事実審査を行い、その《申出を受けた日から30日以内》に《審査の決定》をしなければならない。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《固定資産評価審査委員会は》、審査の決定をした場合には、その《決定のあった日から10日以内に》、これを《審査の申出をした者》及び《市町村長に》文書をもって《通知》しなければならない。","lv":1}]},{"n":"〔10〕","h":"抗告訴訟の取扱い","st":1,"ref":"法434の2","t":"《固定資産評価審査委員会は》、固定資産評価審査委員会の処分に係る市町村を被告とする訴訟について、当該《市町村を代表》する。","items":[]}]},{"no":"6-2","chap":"不服処理の手続","ttl":"固定資産評価審査委員会に対する審査の申出","sub":"","rank":"","secs":[{"n":"〔1〕","h":"審査の申出事項及び申出期間","st":0,"ref":"法432①","t":"","items":[{"mk":"⑴","h":"内容","ref":"","st":2,"t":"《納税者は》、その納付すべき《当該年度の固定資産税に係る》固定資産について固定資産課税台帳に登録された《価格》（⑵に掲げるものを除く。）について《不服》がある場合には、文書をもって、《固定資産評価審査委員会に審査の申出》をすることができる。","lv":1},{"mk":"⑵","h":"申出できない事項","ref":"","st":2,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《総務大臣指定資産》又は《大規模の償却資産》について道府県知事又は総務大臣が決定し、又は修正し市町村長に通知した《価格》","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"《据え置かれた土地》又は《家屋の価格》\nただし、地目の変換、家屋の改築又は損壊その他これらに類する特別の事情があるため《評価替えを行うべきもの》であること又は《法附則17の2の規定の適用を受けるべきもの》であることを申し立てる場合を《除く》。","lv":2}]},{"mk":"⑶","h":"申出期間","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"原則","ref":"","st":2,"t":"固定資産の価格等のすべてを登録した旨の《公示の日から納税通知書の交付を受けた日後3月を経過する日までの間》","lv":2},{"mk":"②","h":"特例","ref":"","st":1,"t":"","lv":2,"items":[{"mk":"(イ)","h":"","ref":"","st":0,"t":"道府県知事の勧告に基づき固定資産の価格等を修正して登録した旨の公示がされた場合には、当該《公示の日から同日後3月を経過する日》（賦課額が更正された場合には、当該更正に係る《納税通知書の交付を受けた日後3月を経過する日》）《までの間》","lv":3},{"mk":"(ロ)","h":"","ref":"","st":0,"t":"固定資産の価格等のすべてを登録した旨の公示の日以後において決定され又は修正された価格等について通知を受けた場合には、その《通知を受けた日から3月以内》","lv":3}]}]}]},{"n":"〔2〕","h":"審査の決定","st":1,"ref":"法433①、②、⑥、⑪、⑫","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《固定資産評価審査委員会は》、審査の申出を受けた場合には、直ちにその必要と認める調査その他事実審査を行い、その《申出を受けた日から30日以内》に《審査の決定》をしなければならない。\nなお、不服の審理は、《原則として書面》によるが、必要と認める場合には、《公開による口頭審理》によることができる。\nまた、書面審理、口頭審理を補うものとして、《口頭による意見陳述》、《実地調査等》がある。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《固定資産評価審査委員会は》、審査の決定をした場合には、その《決定のあった日から10日以内》に、これを《審査の申出をした者》及び《市町村長に》文書をもって《通知》しなければならない。\nこの場合、⑴の《期限までに決定がないとき》は、その審査の申出を《却下》する旨の決定があったものとみなすことができる。","lv":1}]},{"n":"〔3〕","h":"市町村長のとるべき措置","st":1,"ref":"法435","t":"《市町村長は》、〔2〕⑵の通知を受けた場合、固定資産課税台帳に登録された価格等を修正する必要があるときは、その《通知を受けた日から10日以内》にその価格等を《修正して登録》し、その旨を当該《納税者に通知》しなければならない。\nまた、固定資産税の賦課後であっても、その修正した価格等に基づいて、既に決定した《賦課額を更正》しなければならない。","items":[]},{"n":"〔4〕","h":"争訟の方式","st":2,"ref":"法434","t":"《納税者は》、《固定資産評価審査委員会の決定に不服》があるときは、《その取消しの訴えを提起》することができる。\nなお、審査を申し出ることができる事項について不服がある納税者は、固定資産評価審査委員会に審査の申出を行い、その《申出に対する決定について取消しの訴えを提起するという方式によってのみ争うことができる》。","items":[]},{"n":"〔5〕","h":"抗告訴訟の取扱い","st":1,"ref":"法434の2","t":"《固定資産評価審査委員会は》、固定資産評価審査委員会の処分に係る市町村を被告とする訴訟について、当該《市町村を代表》する。","items":[]}]},{"no":"6-3","chap":"不服処理の手続","ttl":"価格等についての審査請求","sub":"","rank":"","secs":[{"n":"〔1〕","h":"道府県知事又は総務大臣に対する審査請求","st":2,"ref":"法19八、法19の7①","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《総務大臣指定資産》又は《大規模の償却資産の所有者は》、当該固定資産について《価格等の決定》若しくは《配分》又は《これらの修正》について《不服》がある場合には、《道府県知事》又は《総務大臣》に対し、《審査請求》をすることができる。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"⑴の審査請求は、その《決定等があったことを知った日の翌日から起算して3月を経過したとき》は、することが《できない》。ただし、正当な理由があるときは、この限りでない。","lv":1},{"mk":"⑶","h":"","ref":"","st":0,"t":"当該審査請求は、その目的となった処分に係る地方団体の徴収金の《賦課、徴収の続行を妨げない》。","lv":1}]},{"n":"〔2〕","h":"市町村長への通知","st":1,"ref":"法399、法744","t":"《道府県知事》又は《総務大臣は》、審査請求に対する裁決をした場合には、その旨を《関係市町村長に通知》しなければならない。","items":[]},{"n":"〔3〕","h":"市町村長のとるべき措置","st":1,"ref":"法400、法400の2","t":"《市町村長は》、〔2〕の通知を受けた場合には、当該裁決に係る価格等を固定資産課税台帳に《登録》しなければならない。\nまた、固定資産税の賦課後であっても、その登録した価格等に基づいて、既に決定した《賦課額を更正》しなければならない。","items":[]},{"n":"〔4〕","h":"争訟の方式","st":2,"ref":"法19の11、法19の12","t":"《審査請求に対する裁決に不服がある者は》、《価格の決定等の処分の取消しの訴えを提起》することができる。\nなお、価格の決定等の処分の取消しの訴えは、その《処分についての審査請求に対する裁決を経た後でなければ提起することはできない》。","items":[]}]},{"no":"6-4","chap":"不服処理の手続","ttl":"賦課についての審査請求","sub":"","rank":"","secs":[{"n":"〔1〕","h":"市町村長に対する審査請求","st":2,"ref":"法19一、法19の7①","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"《納税者は》、《賦課》について《不服》がある場合には、《市町村長》に対し、《審査請求》をすることができる。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"⑴の審査請求は、《納税通知書の交付を受けた日の翌日から起算して3月を経過したとき》は、することが《できない》。ただし、正当な理由があるときは、この限りでない。","lv":1},{"mk":"⑶","h":"","ref":"","st":0,"t":"当該審査請求は、その目的となった処分に係る地方団体の徴収金の《賦課、徴収の続行を妨げない》。","lv":1}]},{"n":"〔2〕","h":"争訟の方式","st":2,"ref":"法19の11、法19の12","t":"《審査請求に対する裁決に不服がある者は》、《賦課処分の取消しの訴えを提起》することができる。\nなお、賦課処分の取消しの訴えは、その《処分についての審査請求に対する裁決を経た後でなければ提起することはできない》。","items":[]},{"n":"〔3〕","h":"道府県知事に対する審査請求","st":1,"ref":"","t":"《大規模の償却資産》に対して道府県が課する固定資産税の賦課に対する審査請求は、〔1〕の規定中「市町村長」とあるのは「道府県知事」と《読み替えて準用》する。","items":[]}]},{"no":"7-1","chap":"賦課・徴収の手続","ttl":"徴収方法","sub":"","rank":"","secs":[{"n":"〔1〕","h":"徴収方法","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"内容","ref":"法364①、法1①七","st":0,"t":"固定資産税の徴収については、《普通徴収》の方法によらなければならない。\nここに普通徴収とは、徴税吏員が納税通知書を当該納税者に交付することによって地方税を徴収することをいう。","lv":1},{"mk":"⑵","h":"納税通知書","ref":"法1①六、法364②","st":0,"t":"納税者が納付すべき地方税について、所定の事項を記載した文書で当該地方団体が作成するものをいう。なお、固定資産税を徴収する場合に納税者に交付する納税通知書に記載すべき《課税標準額》は、《土地、家屋》及び《償却資産の価額》並びに《これらの合計額》とする。","lv":1},{"mk":"⑶","h":"課税明細書","ref":"法364③、④、法附則15の4、法附則16、法附則27の5","st":0,"t":"市町村は、《土地》又は《家屋》に対して課する固定資産税を徴収する場合には、次の固定資産税の区分に応じ、各事項を記載した《課税明細書を当該納税者に交付》しなければならない。","lv":1,"items":[{"mk":"①","h":"土地に対して課する固定資産税","ref":"","st":0,"t":"\t(イ) 土地課税台帳等に登録された《所在》、《地番》、《地目》、《地積》及び《当該年度の価格》\n\t(ロ) 課税標準の特例の適用を受ける土地については、《価格に特例率を乗じた額》\n\t(ハ) 固定資産税の減額の規定の適用を受ける土地については、《減額する税額》\n\t(ニ) 税負担の調整措置等の適用を受ける土地については、《前年度課税標準額》及び《実際の課税標準となるべき額》","lv":2},{"mk":"②","h":"家屋に対して課する固定資産税","ref":"","st":0,"t":"\t(イ) 家屋課税台帳等に登録された《所在》、《家屋番号》、《種類》、《構造》、《床面積》及び《当該年度の価格》\n\t(ロ) 課税標準の特例の適用を受ける家屋については、《価格に特例率を乗じた額》\n\t(ハ) 固定資産税の減額の規定の適用を受ける家屋については、《減額する税額》","lv":2}]},{"mk":"⑷","h":"納税通知書等の交付期限","ref":"法364⑨","st":0,"t":"固定資産税の《納税通知書》又は《課税明細書》は、遅くとも、《納期限前10日まで》に納税者に交付しなければならない。","lv":1}]},{"n":"〔2〕","h":"仮算定税額による徴収","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"内容","ref":"法364⑤","st":0,"t":"市町村は、《総務大臣指定資産（船舶を除く。）》に対して課する固定資産税については、申告すべき者が申告期限までに申告しなかったことその他やむを得ない理由があることにより《納税通知書の交付期限まで》に総務大臣指定資産の《配分通知が行われなかった場合》には、《当該通知が行われる日までの間に到来する納期において》徴収すべき固定資産税に限り、《仮算定税額を当該年度の納期の数で除した額の範囲内》において、当該固定資産に係る固定資産税を《それぞれの納期において徴収》することができる。\nただし、当該徴収することができる額の《総額は》、《仮算定税額の2分の1を超えることができない》。\nここに仮算定税額とは、当該固定資産に係る前年度の固定資産税の課税標準である価格を課税標準として仮に算定した額をいう。","lv":1},{"mk":"⑵","h":"清算","ref":"法364⑥","st":0,"t":"市町村は、⑴の規定によって固定資産税を《賦課した後》において、総務大臣指定資産の《配分通知が行われ》、《本算定税額に既に賦課した固定資産税額が満たない場合》には、当該通知が行われた日以後の納期においてその《不足税額を徴収》し、《既に徴収した固定資産税額が本算定税額を超える場合》には、その《過納額を還付》し、又は当該納税者の未納に係る地方団体の徴収金に《充当》しなければならない。\nここに本算定税額とは、総務大臣指定資産の配分通知に基づいて算定した当該年度分の固定資産税額をいう。","lv":1},{"mk":"⑶","h":"納税通知書","ref":"法364⑦～⑨","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"市町村は、⑴の規定によって固定資産税を徴収する場合に納税者に交付する納税通知書は、《⑴の固定資産とそれ以外の固定資産とを区分》して、遅くとも、《納期限前10日まで》に交付しなければならず、また、《それぞれを一の地方税とみなして》課税標準額、税額等の《端数計算の規定を適用》する。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"①の納税通知書には、次の事項その他必要な事項を記載しなければならない。\n\t(イ) 記載された《課税標準額》及び《税額》は、《前年度の固定資産税の課税標準である価格》及びこれを課税標準として《仮に算定した税額》であること。\n\t(ロ) ⑵の《清算》を行うこと。","lv":2}]},{"mk":"⑷","h":"修正の申出","ref":"法364の2①～④","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《仮徴収に係る固定資産の当該年度分の固定資産税額》が《仮算定税額の2分の1に満たない》と認められる場合には、《仮徴収される者は》、《納税通知書の交付を受けた日から30日以内》に文書をもって《市町村長》に《仮徴収される固定資産税額の修正》を申し出ることができる。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"①の《修正の申出に対する市町村長の決定》は、《その申出を受理した日から30日以内》にしなければならず、この決定は文書で行い、かつ、理由を付けてその申出をした者に交付しなければならない。また、この場合において、その申出について相当の理由があるときは、《市町村長は》、《当該年度分の固定資産税額の見積額を基礎》として、《仮徴収する固定資産税額を修正》しなければならない。","lv":2}]},{"mk":"⑸","h":"道府県が課する場合","ref":"法745①","st":0,"t":"《総務大臣指定資産に該当する大規模の償却資産》に対して道府県が課する固定資産税の仮徴収は、⑴から⑷の規定中「市町村」とあるのは「道府県」と、「市町村長」とあるのは「道府県知事」と《読み替えて準用》する。","lv":1}]}]},{"no":"7-2","chap":"賦課・徴収の手続","ttl":"納期及び納付","sub":"","rank":"","secs":[{"n":"〔1〕","h":"納期","st":1,"ref":"法362","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"固定資産税の《納期》は、《4月》、《7月》、《12月》及び《2月中》において、当該市町村の《条例で定める》。\nただし、特別の事情がある場合には、《これと異なる納期を定める》ことができる。","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"固定資産税額が市町村の《条例で定める金額以下》である場合には、当該市町村は、⑴の納期のうちいずれか《一の納期において、その全額を徴収》することができる。","lv":1}]},{"n":"〔2〕","h":"納期前納付","st":1,"ref":"法365","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"納税者は、納税通知書に記載された納付額のうち、到来した納期の税金を納付しようとする場合には、《当該納期の後の納期の税金をあわせて納付》することができる。","lv":1},{"mk":"⑵","h":"報奨金制度","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"納税者が《納期前納付をした場合》には、市町村は、当該《市町村の条例で定める》金額の《報奨金をその納税者に交付》することができる。\nただし、当該納税者の未納に係る地方団体の徴収金がある場合には、この限りでない。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"①の《報奨金の額》は、《納期前に納付した税額の100分の1》に、《納期前に係る月数》（1月未満の端数がある場合には、14日以下は切り捨て、15日以上は1月とする。）を《乗じた額》を《超えることができない》。","lv":2}]}]},{"n":"〔3〕","h":"固定資産税の延滞金","st":1,"ref":"法369","t":"","items":[{"mk":"⑴","h":"","ref":"","st":0,"t":"納税者は、《納期限後にその税金を納付する場合》には、《当該税額》に下記の各期間の日数に応じ、《各割合》を《乗じた延滞金額を加算して納付》しなければならない。\n\t① 納期限の翌日から1月を経過する日までは《年7.3%》\n\t② ①の翌日から納付の日までは《年14.6%》","lv":1},{"mk":"⑵","h":"","ref":"","st":0,"t":"《市町村長は》、納税者が納期限までに納付しなかったことについてやむを得ない事由がある場合には、⑴の《延滞金額を減免》することができる。","lv":1}]},{"n":"〔4〕","h":"固定資産税の減免","st":2,"ref":"法367","t":"《市町村長は》、《天災》その他特別の事情がある場合に《固定資産税の減免を必要とする者》、貧困により生活のため《公私の扶助を受ける者》その他《特別の事情がある者》に限り、当該市町村の《条例の定め》るところにより、《固定資産税を減免》することができる。","items":[]},{"n":"〔5〕","h":"道府県が課する場合の納期及び納付","st":1,"ref":"法745①","t":"《大規模の償却資産》に対して道府県が課する固定資産税の納期及び納付は、〔1〕から〔4〕の規定中「市町村」とあるのは「道府県」と、「市町村長」とあるのは「道府県知事」と《読み替えて準用》する。","items":[]},{"n":"〔6〕","h":"災害等による納期限の延長","st":1,"ref":"法20の5の2","t":"《地方団体の長は》、災害その他やむを得ない理由により、《定められた期限までに納付することができない》と認めるときは、当該地方団体の《条例の定め》るところにより、《納期限を延長》することができる。","items":[]}]},{"no":"8-1","chap":"計算規定","ttl":"区分所有家屋及び共用土地の課税","sub":"","rank":"","secs":[{"n":"〔1〕","h":"区分所有家屋に対して課する固定資産税","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"内容","ref":"法352①、②","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"《区分所有家屋》に対して課する固定資産税については、区分所有法に規定する専有部分に係る《区分所有者は》、《共有物等に係る連帯納税義務の規定にかかわらず》、当該《区分所有家屋の固定資産税額を》、《専有部分の床面積》（一部共用部分については、当該一部共用部分算入後の床面積）《の割合》（専有部分の天井の高さ、附帯設備の程度又は仕上部分の程度に著しい差違がある場合には、その差違に応じて当該割合を《補正した割合》）《により按分した額を》、《納付する義務を負う》。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"区分所有家屋のうち、《居住用超高層建築物》に対して課する固定資産税については、当該居住用超高層建築物の専有部分に係る《区分所有者は》、《共有物等に係る連帯納税義務の規定及び①の規定にかかわらず》、当該《居住用超高層建築物の固定資産税額を》、次に掲げる《専有部分の区分に応じ》、《当該区分に係る専有部分の床面積の当該居住用超高層建築物のすべての専有部分の床面積の合計に対する割合》（専有部分の天井の高さ、附帯設備の程度又は仕上部分の程度に著しい差違がある場合には、その差違に応じて当該割合を《補正した割合》）《により按分した額を》、《納付する義務を負う》。","lv":2,"items":[{"mk":"(イ)","h":"人の居住の用に供する専有部分","ref":"","st":0,"t":"《当該専有部分の床面積》（一部共用部分については、当該一部共用部分算入後の床面積。(ロ)において同じ。）《を階層別専有床面積補正率》（全国における居住用超高層建築物の各階ごとの取引価格の動向を勘案して総務省令で定めるものをいう。）《により補正した床面積》","lv":3},{"mk":"(ロ)","h":"(イ)以外の専有部分","ref":"","st":0,"t":"《当該専有部分の床面積》","lv":3}]}]},{"mk":"⑵","h":"みなす規定","ref":"法352③","st":0,"t":"区分所有法の規定による規約により区分所有者又は管理者が所有する共用部分については、《当該共用部分を当該区分所有者全員》（一部共用部分については、それらの区分所有者全員）《で共有するものとみなし》て⑴の規定を適用する。","lv":1}]},{"n":"〔2〕","h":"共用土地に対して課する固定資産税","st":0,"ref":"","t":"","items":[{"mk":"⑴","h":"共用土地の意義","ref":"法352の2①","st":1,"t":"共用土地とは、区分所有家屋の敷地の用に供されている土地をいう。","lv":1},{"mk":"⑵","h":"特定共用土地","ref":"","st":2,"t":"","lv":1,"items":[{"mk":"①","h":"内容","ref":"法352の2①","st":0,"t":"《特定共用土地》（共用土地のうち、(イ)及び(ロ)の要件を満たすものをいう。）に対して課する固定資産税については、《共用土地納税義務者》（共用土地の納税義務者で当該家屋の各区分所有者であるものをいう。）《は》、《共有物等に係る連帯納税義務の規定にかかわらず》、当該《特定共用土地の固定資産税額を》各共用土地納税義務者の当該《特定共用土地の持分割合》（当該特定共用土地が住宅用地である部分及び住宅用地以外である部分を併せ有する土地である場合その他一定の場合には、当該割合を《補正した割合》）《により按分した額を》、《納付する義務を負う》。\n\t(イ) 区分所有家屋の《区分所有者全員により共有》されていること。\n\t(ロ) 各共用土地納税義務者の当該《共用土地の持分割合》が、《区分所有者全員で共有する共用部分に係る持分割合》と《一致》していること。","lv":2},{"mk":"②","h":"みなす規定","ref":"法352の2②","st":0,"t":"区分所有者全員で共有する共用部分がない場合には、《〔1〕⑵の規定を準用》する。","lv":2}]},{"mk":"⑶","h":"準ずる割合による按分","ref":"法352の2⑤","st":1,"t":"《⑵①(イ)の要件を満たす共用土地で⑵①(ロ)の要件を満たさないもの》に対して課する固定資産税については、《各共用土地納税義務者は》、《共有物等に係る連帯納税義務の規定にかかわらず》、当該共用土地の固定資産税額を《市町村長が認めた⑵①に準ずる割合により按分した額を》、《納付する義務を負う》。","lv":1}]}]},{"no":"8-2","chap":"計算規定","ttl":"宅地の課税","sub":"（固定資産税の減額を除く）","rank":"","secs":[{"n":"〔1〕","h":"課税標準","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"原則","ref":"法349","st":0,"t":"土地についてはいわゆる《価格の据置制度》がとられており、《基準年度の価格》で《土地課税台帳等》に《登録》されたものが《基準年度から第三年度までの原則的な課税標準》となる。\nただし、《基準年度の賦課期日後に地目の変換等の事情がある場合》又は《第二年度以降に新たに固定資産税を課することとなる場合》には、《比準価格》で《土地課税台帳等》に《登録》されたものが《課税標準》となる。","lv":1},{"mk":"⑵","h":"特例","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"令和10年度又は令和11年度における土地の価格の特例","ref":"法附則17の2","st":0,"t":"当該《市町村の区域内》の《自然的》及び《社会的条件》からみて《類似の利用価値》を有すると認められる《地域》において《地価が下落》し、かつ、《市町村長》が当該土地の《修正前の価格》を固定資産税の課税標準とすることが固定資産税の課税上《著しく均衡を失すると認める場合》には、《修正価格》で《土地課税台帳等》に《登録》されたものを、当該年度分の《課税標準》とする。","lv":2},{"mk":"②","h":"住宅用地に対する課税標準の特例","ref":"法349の3の2","st":0,"t":"宅地のうち住宅用地については、住宅政策上の見地から次のような課税標準の特例が認められている。\n\t《小規模住宅用地…価格の6分の1》\n\t《一般住宅用地…価格の3分の1》\nなお、住宅用地とは、その全部又は一部を人の居住の用に供する家屋で一定のものの敷地の用に供されている土地（空家等対策の推進に関する特別措置法により所有者等に対し《勧告がされた管理不全空家等及び特定空家等の敷地の用に供されている土地を除く》。）をいう。","lv":2}]}]},{"n":"〔2〕","h":"税負担の調整措置","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"宅地等調整固定資産税額","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"内容","ref":"法附則18①","st":0,"t":"《当該年度分の固定資産税額》が、下記の算式により算定した《宅地等調整固定資産税額》を《超える》場合には、当該《宅地等調整固定資産税額》とする。\n［前年度課税標準額（又は比準課税標準額）《＋当該年度分の価格（注）×100分の5》］×税率\n（注）《住宅用地》にあっては、《価格に特例率を乗じた額》とする。《以下同じ》。","lv":2},{"mk":"②","h":"上限","ref":"法附則18②","st":0,"t":"《①の規定の適用》を受ける《非住宅用地》に係る《宅地等調整固定資産税額》が、《当該年度分の価格》に《10分の6》を《乗じた額》を《課税標準となるべき額》とした場合における《固定資産税額》を《超える》場合には、《①の規定にかかわらず》、《当該固定資産税額》とする。","lv":2},{"mk":"③","h":"下限","ref":"法附則18③","st":0,"t":"《①の規定の適用》を受ける《宅地等》に係る《宅地等調整固定資産税額》が、《当該年度分の価格》に《10分の2》を《乗じた額》を《課税標準となるべき額》とした場合における《固定資産税額》に《満たない》場合には、《①の規定にかかわらず》、《当該固定資産税額》とする。","lv":2}]},{"mk":"⑵","h":"商業地等据置固定資産税額","ref":"法附則18④","st":0,"t":"《非住宅用地》のうち、その《負担水準が0.6以上0.7以下》のものについては、《⑴①の規定にかかわらず》、《前年度課税標準額（又は比準課税標準額）を課税標準となるべき額》として固定資産税を課する。","lv":1},{"mk":"⑶","h":"商業地等調整固定資産税額","ref":"法附則18⑤","st":0,"t":"《非住宅用地》のうち、その《負担水準が0.7を超える》ものについては、《⑴①の規定にかかわらず》、《当該年度分の価格に10分の7を乗じた額を課税標準となるべき額》として固定資産税を課する。","lv":1},{"mk":"⑷","h":"負担水準","ref":"法附則17八","st":0,"t":"%%負担水準＝|前年度課税標準額（又は比準課税標準額）|当該年度分の価格","lv":1}]}]},{"no":"8-3","chap":"計算規定","ttl":"農地の課税","sub":"（固定資産税の減額を除く）","rank":"","secs":[{"n":"〔1〕","h":"課税標準","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"一般農地の農地評価","ref":"","st":0,"t":"一般農地の価格については、《農地として利用する場合における売買価額を基準として評価》される。","lv":1},{"mk":"⑵","h":"勧告遊休農地の評価","ref":"","st":0,"t":"勧告遊休農地の価格については、《一般農地として求めた価格を、0.55で除して求めた価格によって評価》される。","lv":1},{"mk":"⑶","h":"市街化区域農地の宅地並評価","ref":"法附則19の2、法附則19の2の2","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"","ref":"","st":0,"t":"通常市街化区域農地の価格については、当該《通常市街化区域農地とその状況が類似する宅地の価格に比準する価格》によって評価される。","lv":2},{"mk":"②","h":"","ref":"","st":0,"t":"田園住居地域内市街化区域農地の価格については、当該《田園住居地域内市街化区域農地とその状況が類似する宅地の価格に比準する価格》を《田園住居地域内市街化区域農地固定資産評価基準により補正した価格》によって評価される。","lv":2}]},{"mk":"⑷","h":"令和10年度又は令和11年度における土地の価格の特例","ref":"法附則17の2","st":0,"t":"当該《市町村の区域内》の《自然的》及び《社会的条件》からみて《類似の利用価値》を有すると認められる《地域》において《地価が下落》し、かつ、《市町村長》が当該土地の《修正前の価格》を固定資産税の課税標準とすることが固定資産税の課税上《著しく均衡を失すると認める場合》には、《修正価格》で《土地課税台帳等》に《登録》されたものを、当該年度分の《課税標準》とする。","lv":1},{"mk":"⑸","h":"勧告遊休農地の価格の特例","ref":"法附則17の3","st":0,"t":"《第二年度》又は《第三年度》に係る賦課期日において、《新たに勧告遊休農地》となり、又は《勧告遊休農地であった土地が勧告遊休農地以外の農地となった場合》には、以下の価格を当該年度分の《課税標準》とする。","lv":1,"items":[{"mk":"①","h":"勧告遊休農地となった場合","ref":"","st":0,"t":"《勧告遊休農地固定資産評価基準により修正した価格》で《土地課税台帳等》に《登録》されたもの","lv":2},{"mk":"②","h":"勧告遊休農地以外の農地となった場合","ref":"","st":0,"t":"《当該土地に類似する農地の当該年度分の価格に比準する価格》で《土地課税台帳等》に《登録》されたもの","lv":2}]}]},{"n":"〔2〕","h":"一般農地及び一般市街化区域農地の税額算定方法","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"本来の税額","ref":"法附則15㉚、法附則29の7②","st":0,"t":"当該年度分の価格（注）×税率\n（注）① 《農地中間管理権》が設定された一般農地については、《価格に2分の1を乗じた額》とする。\n（注）② 《一般市街化区域農地》にあっては、《価格に3分の1を乗じた額》とする。《以下〔2〕において同じ》。","lv":1},{"mk":"⑵","h":"農地調整固定資産税額","ref":"法附則19","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"内容","ref":"","st":0,"t":"⑴の《本来の税額》が、下記の算式により算定した《農地調整固定資産税額》を《超える》場合には、当該《農地調整固定資産税額》とする。\n前年度課税標準額（又は比準課税標準額）《×負担調整率》×税率","lv":2},{"mk":"②","h":"負担調整率","ref":"","st":0,"t":"次の表の《負担水準の区分に応じた率》をいう。\n\t《0.9以上》のもの　→　《1.025》\n\t《0.8以上0.9未満》のもの　→　《1.05》\n\t《0.7以上0.8未満》のもの　→　《1.075》\n\t《0.7未満》のもの　→　《1.1》","lv":2},{"mk":"③","h":"負担水準","ref":"","st":0,"t":"%%負担水準＝|前年度課税標準額（又は比準課税標準額）|当該年度分の価格","lv":2}]}]},{"n":"〔3〕","h":"特定市街化区域農地の税額算定方法","st":2,"ref":"","t":"","items":[{"mk":"⑴","h":"本来の税額","ref":"法附則19の3","st":0,"t":"当該年度分の価格×3分の1×税率\nただし、《新たに特定市街化区域農地として課税されることとなった年度から4年度分》の固定資産税については下記の《軽減率》が適用される。\n\t① 特定市街化区域農地として課税されることとなった年度…《0.2》\n\t② ①の翌年度…《0.4》\n\t③ ②の翌年度…《0.6》\n\t④ ③の翌年度…《0.8》","lv":1},{"mk":"⑵","h":"市街化区域農地調整固定資産税額","ref":"","st":0,"t":"","lv":1,"items":[{"mk":"①","h":"内容","ref":"法附則19の4①","st":0,"t":"⑴の《本来の税額》が、下記の算式により算定した《市街化区域農地調整固定資産税額》を《超える》場合には、当該《市街化区域農地調整固定資産税額》とする。\n［前年度課税標準額（又は比準課税標準額）《＋当該年度分の価格×3分の1×100分の5》］×税率","lv":2},{"mk":"②","h":"下限","ref":"法附則19の4②","st":0,"t":"《①の規定の適用》を受ける市街化区域農地に係る《市街化区域農地調整固定資産税額》が、《当該年度分の価格の3分の1》に《10分の2》を《乗じた額》を《課税標準となるべき額》とした場合における《固定資産税額》に《満たない》場合には、《①の規定にかかわらず》、《当該固定資産税額》とする。","lv":2}]},{"mk":"⑶","h":"前年度課税標準額の特例","ref":"法附則19の4⑥","st":0,"t":"特定市街化区域農地のうち、当該年度の《前年度分》の固定資産税について《軽減率の適用を受け》、かつ、《負担調整措置の適用を受けないもの》については、《特定市街化区域農地として課税されることとなった年度から当該年度の前年度まで》の各年度の賦課期日において、《軽減率の適用を受けない特定市街化区域農地》であったものと《みなし》て《前年度課税標準額を算定》する。","lv":1}]},{"n":"〔4〕","h":"勧告遊休農地の税額算定方法","st":2,"ref":"法附則17の4","t":"当該年度分の価格×税率\nなお、法附則19の規定による《負担調整措置は適用しない》。","items":[]}]}];
+const OUYOU=[];
+const KEY="kotei-riron:v1";const mem={};
+const store={
+ async get(k){
+   try{const v=window.localStorage.getItem(k);if(v!=null)return v}catch(e){}
+   try{if(window.storage){const r=await window.storage.get(k);return r?r.value:null}}catch(e){}
+   return k in mem?mem[k]:null},
+ set(k,v){mem[k]=v;
+   try{window.localStorage.setItem(k,v)}catch(e){}
+   try{if(window.storage)window.storage.set(k,v)}catch(e){}}
+};
+let P={ok:{},qa:{},sched:{}};
+function save(){try{store.set(KEY,JSON.stringify(P))}catch(e){}}
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")save()});
+window.addEventListener("pagehide",save);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[m]));
+const kwm=s=>esc(s).replace(/《(.+?)》/g,'<span class="kw">$1</span>');
+const stars=n=>n?"★".repeat(n):"";
+const rkOf=r=>r.rank||"—";
+const rkKey=r=>r.rank==="C/B"?"B":(r.rank||"—");
+const HASRANK=RIRON.some(r=>r.rank);
+const rkTag=r=>!HASRANK?'':'<span class="rk" data-r="'+esc(rkOf(r))+'">'+esc(rkOf(r))+'</span>';
+const plain=s=>String(s).replace(/《|》/g,"");
+
+/* 段落ID付与 */
+RIRON.forEach(r=>{
+  r.flat=[];
+  r.secs.forEach((s,si)=>{
+    s.id=r.no+":"+si; if(s.t) r.flat.push(s);
+    const w=(arr,pid)=>arr.forEach((it,ii)=>{
+      it.id=pid+":"+ii; if(it.t) r.flat.push(it);
+      if(it.items) w(it.items,it.id);
+    });
+    w(s.items,s.id);
+  });
+});
+const rDone=r=>r.flat.filter(x=>P.ok[x.id]).length;
+const CHAPS=[...new Set(RIRON.map(r=>r.chap))];
+
+/* 本文描画 */
+function body(t){
+  return t.split("\n").map(line=>{
+    if(line.startsWith("%%")){
+      const p=line.slice(2).split("|");
+      return '<div class="frac-row">'+(p[0]?'<span>'+kwm(p[0])+'</span>':'')+
+        '<span class="frac"><span class="n">'+kwm(p[1]||"")+'</span><span class="d">'+kwm(p[2]||"")+'</span></span></div>';
+    }
+    return '<p class="ln">'+kwm(line)+'</p>';
+  }).join("");
+}
+/* てにをは骨格 */
+const KEEP=/[ぁ-んー、。，．・（）「」〔〕]/;
+function skel(t){
+  const src=plain(t).replace(/^%%.*$/gm,"［算式］");
+  let runs=[],cur="";
+  for(const ch of src){
+    if(KEEP.test(ch)) cur+=ch;
+    else { if(cur.trim()){runs.push(cur)} cur=""; }
+  }
+  if(cur.trim())runs.push(cur);
+  runs=runs.map(x=>x.trim()).filter(x=>x&&x!=="、"&&x!=="。");
+  if(!runs.length)return '<span class="blank">（漢字のみ）</span>';
+  return runs.map(esc).join('<span class="sep">/</span>');
+}
+
+
+/* ===== 復習スケジュール(忘却曲線・1日1題) ===== */
+const DAY=86400000, CYCLE=24, LADDER=[1,3,7,14,21,24];
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const dayDiff=(a,b)=>Math.round((pd(a)-b)/DAY);
+function initSched(){
+  if(!P.sched)P.sched={};
+  const t=today(),n=RIRON.length,SIG=CYCLE+':'+n,fresh=(P.cycle!==SIG);
+  RIRON.forEach((r,i)=>{
+    const s=P.sched[r.no];
+    if(s&&!(fresh&&!s.seen))return;
+    P.sched[r.no]={due:ds(new Date(t.getTime()+Math.floor(i*CYCLE/n)*DAY)),step:-1,seen:(s&&s.seen)||0};
+  });
+  if(fresh){P.cycle=SIG;save();}
+}
+function grade(no,g){
+  const s=P.sched[no]||{step:-1,seen:0};
+  const base=(s.step==null||s.step<0)?-1:s.step;
+  let step = g===0 ? 0 : Math.min(base+(g===2?2:1),LADDER.length-1);
+  if(step<0)step=0;
+  P.sched[no]={due:ds(new Date(today().getTime()+LADDER[step]*DAY)),step:step,seen:(s.seen||0)+1,last:ds(today())};
+  save();
+}
+function dueList(){
+  const t=today();
+  return RIRON.map((r,i)=>({r:r,i:i,s:P.sched[r.no]}))
+    .filter(x=>x.s&&dayDiff(x.s.due,t)<=0)
+    .sort((a,b)=>dayDiff(a.s.due,t)-dayDiff(b.s.due,t)||a.i-b.i);
+}
+function nextIv(no,g){
+  const s=P.sched[no]||{step:-1};
+  const base=(s.step==null||s.step<0)?-1:s.step;
+  return LADDER[g===0?0:Math.min(base+(g===2?2:1),LADDER.length-1)];
+}
+function dueCard(x,t,ahead){
+  const over=dayDiff(x.s.due,t), done=x.s.last===ds(t);
+  let h='<div class="due" data-late="'+(over<0?1:0)+'" data-done="'+(done?1:0)+'" data-ahead="'+(ahead?1:0)+'">';
+  h+='<div class="due-top"><span class="no">'+esc(x.r.no)+'</span>'+rkTag(x.r);
+  if(ahead){const d=pd(x.s.due);h+='<span class="tag ahead">'+(d.getMonth()+1)+'/'+d.getDate()+'予定</span>';}
+  else if(over<0)h+='<span class="tag">'+(-over)+'日遅れ</span>';
+  else if(!x.s.seen)h+='<span class="tag new">初回</span>';
+  h+='<span class="st">'+esc(x.r.chap)+'</span></div>';
+  h+='<span class="tt">'+esc(x.r.ttl)+'</span>';
+  h+='<div class="acts"><button class="open" data-go="'+x.i+'">開く</button>'+
+     '<button class="g0" data-g="0" data-no="'+x.r.no+'">あやふや<em>'+nextIv(x.r.no,0)+'日後</em></button>'+
+     '<button class="g1" data-g="1" data-no="'+x.r.no+'">まあまあ<em>'+nextIv(x.r.no,1)+'日後</em></button>'+
+     '<button class="g2" data-g="2" data-no="'+x.r.no+'">完璧<em>'+nextIv(x.r.no,2)+'日後</em></button></div>';
+  return h+'</div>';
+}
+function renderToday(){
+  const t=today(),list=dueList(),box=$("#todayBox");
+  const late=list.filter(x=>dayDiff(x.s.due,t)<0).length;
+  const donetoday=RIRON.filter(r=>P.sched[r.no]&&P.sched[r.no].last===ds(t)).length;
+  let h='<div class="today-hd"><b>'+list.length+'</b><span>問が今日の対象'+(late?'（うち繰越 '+late+'）':'')+'</span></div>';
+  h+='<p class="sect-note">全'+RIRON.length+'問を1日1問、'+CYCLE+'日で1周します。1問終えたら手ごたえを押すと、次回の日程が自動で決まります。今日すでに '+donetoday+' 問を記録しました。</p>';
+  const fc=[];
+  for(let d=0;d<CYCLE;d++){
+    const dd=new Date(t.getTime()+d*DAY);
+    fc.push(RIRON.filter(r=>P.sched[r.no]&&P.sched[r.no].due===ds(dd)).length);
+  }
+  const mx=Math.max(1,...fc);
+  h+='<div class="fc">'+fc.map((v,d)=>'<div'+(d===0?' data-t="1"':'')+' title="'+v+'問"><span style="height:'+(v/mx*100)+'%"></span></div>').join('')+'</div>';
+  const LBL={0:'今日',7:'1週',14:'2週',21:'3週',28:'4週'};
+  h+='<div class="fcx">'+fc.map((v,d)=>'<span>'+(LBL[d]||'')+'</span>').join('')+'</div>';
+  h+='<p class="sect-note" style="margin-top:6px">これから'+CYCLE+'日間の予定件数（1日あたり '+(Math.round(RIRON.length/CYCLE*10)/10)+' 問ペース）</p>';
+  if(!list.length){
+    h+='<p class="empty">今日の分は終わりました。おつかれさまでした。<br>先に進めたいときは、下の「この先の予定」から前倒しできます。</p>';
+  }
+  list.forEach(function(x){h+=dueCard(x,t,false)});
+  const ahead=RIRON.map(function(r,i){return {r:r,i:i,s:P.sched[r.no]}})
+    .filter(function(x){return x.s&&dayDiff(x.s.due,t)>0})
+    .sort(function(a,b){return dayDiff(a.s.due,t)-dayDiff(b.s.due,t)||a.i-b.i}).slice(0,10);
+  if(ahead.length){
+    h+='<div class="subhd">この先の予定（前倒しできます）</div>';
+    ahead.forEach(function(x){h+=dueCard(x,t,true)});
+  }
+  box.innerHTML=h;
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{
+    cur=+b.dataset.go;chap=null;OPEN={};TOPEN={};render();show("riron")});
+  box.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    grade(b.dataset.no,+b.dataset.g);renderToday();renderRate()});
+}
+function renderRate(){
+  const r=RIRON[cur],s=P.sched[r.no]||{},box=$("#rateBox");
+  const t=today();
+  let nx='';
+  if(s.due){const d=dayDiff(s.due,t);nx=d<0?('予定日を'+(-d)+'日過ぎています'):d===0?'今日が予定日です':('次回は'+d+'日後（'+s.due+'）');}
+  let h='<h4>'+esc(r.no)+' '+rkTag(r)+' の手ごたえを記録</h4><p>'+esc(nx)+(s.seen?('　/　'+s.seen+'回目'):'　/　未記録')+'</p>';
+  h+='<div class="acts">'+
+     '<button class="g0" data-g="0">あやふや<em>'+nextIv(r.no,0)+'日後</em></button>'+
+     '<button class="g1" data-g="1">まあまあ<em>'+nextIv(r.no,1)+'日後</em></button>'+
+     '<button class="g2" data-g="2">完璧<em>'+nextIv(r.no,2)+'日後</em></button></div>';
+  box.innerHTML=h;
+  box.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    grade(r.no,+b.dataset.g);renderRate();renderToday();buildChips();
+    box.scrollIntoView({block:"center"});});
+}
+
+let cur=0, chap=null, rank=null, OPEN={}, TOPEN={};
+function inChap(){return RIRON.map((r,i)=>[r,i]).filter(([r])=>(!chap||r.chap===chap)&&(!rank||rkKey(r)===rank))}
+function buildChips(){
+  [["#chapChips","#picker"],["#chapChips2","#picker2"]].forEach(([ca,pa])=>{
+    const cb=$(ca);cb.innerHTML="";
+    const after=()=>{const l=inChap();
+      if(l.length&&!l.some(([r,i])=>i===cur)){cur=l[0][1];OPEN={};TOPEN={};render();window.scrollTo({top:0});return}
+      buildChips()};
+    const mk=(k,label)=>{const b=document.createElement("button");b.className="pk";b.textContent=label;
+      b.setAttribute("aria-pressed",String(chap===k));
+      b.onclick=()=>{chap=k;after()};cb.appendChild(b)};
+    mk(null,"全分野");CHAPS.forEach(c=>mk(c,c));
+    if(HASRANK){const sp=document.createElement("span");sp.className="chipsep";cb.appendChild(sp);
+    const mr=(k,label)=>{const b=document.createElement("button");b.className="pk";b.textContent=label;
+      b.setAttribute("aria-pressed",String(rank===k));
+      b.onclick=()=>{rank=k;after()};cb.appendChild(b)};
+    mr(null,"全ランク");["A","B","C"].forEach(k=>mr(k,"ランク"+k));}
+    const pb=$(pa);pb.innerHTML="";
+    inChap().forEach(([r,i])=>{
+      const b=document.createElement("button");b.className="pk num";
+      b.innerHTML=esc(r.no)+rkTag(r);
+      b.setAttribute("aria-pressed",String(i===cur));
+      b.dataset.done=(r.flat.length&&rDone(r)===r.flat.length)?"1":"0";
+      b.onclick=()=>{cur=i;OPEN={};TOPEN={};render();window.scrollTo({top:0})};
+      pb.appendChild(b);
+    });
+  });
+}
+function head(r){
+  let h='<div class="rhead"><span class="chap">'+esc(r.chap)+'</span>';
+  h+='<div class="no"><small>問題</small>'+esc(r.no)+rkTag(r)+'</div>';
+  h+='<div class="ttl">'+esc(r.ttl)+'</div>';
+  if(r.sub)h+='<div class="sub">'+esc(r.sub)+'</div>';
+  return h+'</div>';
+}
+function itemHTML(it,lv){
+  const open=OPEN[it.id]?1:0,ok=P.ok[it.id]?1:0;
+  let h='<div class="pi" data-lv="'+lv+'" data-open="'+open+'" data-ok="'+ok+'" data-id="'+it.id+'">';
+  h+='<button class="pi-h" data-t="1"><span class="mk">'+esc(it.mk||"")+'</span>';
+  h+=it.h?'<span class="hd">'+esc(it.h)+'</span>':'<span class="hd plain">本文</span>';
+  if(it.ref)h+='<span class="ref">('+esc(it.ref)+')</span>';
+  if(it.st)h+='<span class="st">'+stars(it.st)+'</span>';
+  if(ok)h+='<span class="ok">✓</span>';
+  h+='</button>';
+  if(open){
+    h+='<div class="pi-b">';
+    if(it.t)h+=body(it.t);
+    if(it.items)it.items.forEach(c=>h+=itemHTML(c,Math.min(lv+1,4)));
+    if(it.t)h+='<div class="pi-act"><button data-ok="'+it.id+'" class="'+(ok?"on":"")+'">'+(ok?"✓ 言えた":"言えた")+'</button></div>';
+    h+='</div>';
+  }
+  return h+'</div>';
+}
+function renderRiron(){
+  const r=RIRON[cur];
+  let h=head(r);
+  const tot=r.flat.length,dn=rDone(r);
+  h+='<div class="rmeter"><span>段落 '+tot+'</span><span>言えた <b>'+dn+' / '+tot+'</b></span></div>';
+  h+='<div class="bar"><span style="width:'+(tot?dn/tot*100:0)+'%"></span></div>';
+  h+='<div class="ctrl"><button id="cSheet" aria-pressed="'+(document.body.dataset.sheet==="1")+'">赤シート</button>'+
+     '<button id="cOpen">すべて開く</button><button id="cClose">すべて閉じる</button></div>';
+  r.secs.forEach(s=>{
+    h+='<div class="sec"><div class="sec-h"><span class="n">'+esc(s.n)+'　'+esc(s.h)+'</span>';
+    if(s.ref)h+='<span class="ref">('+esc(s.ref)+')</span>';
+    if(s.st)h+='<span class="st">'+stars(s.st)+'</span>';
+    h+='</div>';
+    if(s.t)h+=itemHTML({id:s.id,mk:"",h:"",t:s.t,ref:"",st:0},1);
+    s.items.forEach(it=>h+=itemHTML(it,1));
+    h+='</div>';
+  });
+  $("#rironBox").innerHTML=h;
+  $("#cSheet").onclick=e=>{const on=document.body.dataset.sheet==="1";document.body.dataset.sheet=on?"0":"1";
+    e.currentTarget.setAttribute("aria-pressed",String(!on))};
+  $("#cOpen").onclick=()=>{r.flat.forEach(x=>OPEN[x.id]=true);
+    const w=a=>a.forEach(z=>{OPEN[z.id]=true;if(z.items)w(z.items)});r.secs.forEach(s=>w(s.items));renderRiron()};
+  $("#cClose").onclick=()=>{OPEN={};renderRiron()};
+  $("#rironBox").querySelectorAll(".pi").forEach(el=>{
+    const id=el.dataset.id;
+    el.querySelector(":scope > .pi-h").onclick=e=>{e.stopPropagation();OPEN[id]=!OPEN[id];renderRiron()};
+  });
+  $("#rironBox").querySelectorAll("[data-ok]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();const id=b.dataset.ok;
+    if(P.ok[id])delete P.ok[id];else P.ok[id]=1;save();renderRiron();buildChips()});
+  $("#rironBox").querySelectorAll(".kw").forEach(k=>k.onclick=e=>{e.stopPropagation();k.classList.toggle("on")});
+}
+/* てにをは */
+let TWH=false;
+function twItem(it,lv){
+  let h='<div class="tw" data-lv="'+lv+'">';
+  h+='<div class="tw-h"><span class="mk">'+esc(it.mk||"")+'</span><span class="sk" data-id="'+it.id+'">';
+  if(it.h&&TWH)h+='<span class="hd">'+esc(it.h)+'</span>　';
+  h+=it.t?skel(it.t):(it.h&&!TWH?'<span class="blank">＿＿＿</span>':'');
+  h+='</span></div>';
+  if(TOPEN[it.id]&&(it.t||it.h)){
+    h+='<div class="full">';
+    if(it.h)h+='<div class="fh">'+esc(it.h)+(it.ref?'（'+esc(it.ref)+'）':'')+'</div>';
+    if(it.t)h+=body(it.t);
+    h+='</div>';
+  }
+  h+='</div>';
+  if(it.items)it.items.forEach(c=>h+=twItem(c,Math.min(lv+1,4)));
+  return h;
+}
+function renderTW(){
+  const r=RIRON[cur];
+  let h=head(r);
+  h+='<div class="ctrl"><button id="tHead" aria-pressed="'+TWH+'">見出しを出す</button><button id="tAll">全部の本文を出す</button><button id="tNone">全部隠す</button></div>';
+  r.secs.forEach(s=>{
+    h+='<div class="twsec">'+esc(s.n)+(TWH?'　'+esc(s.h):'　<span class="blank">＿＿＿</span>')+(s.st?'　'+stars(s.st):'')+'</div>';
+    if(s.t)h+=twItem({id:s.id,mk:"",h:"",t:s.t},1);
+    s.items.forEach(it=>h+=twItem(it,1));
+  });
+  $("#twBox").innerHTML=h;
+  $("#tHead").onclick=()=>{TWH=!TWH;renderTW()};
+  $("#tAll").onclick=()=>{r.flat.forEach(x=>TOPEN[x.id]=true);
+    const w=a=>a.forEach(z=>{TOPEN[z.id]=true;if(z.items)w(z.items)});r.secs.forEach(s=>w(s.items));renderTW()};
+  $("#tNone").onclick=()=>{TOPEN={};renderTW()};
+  $("#twBox").querySelectorAll(".sk").forEach(el=>el.onclick=()=>{
+    const id=el.dataset.id;TOPEN[id]=!TOPEN[id];renderTW()});
+  $("#twBox").querySelectorAll(".kw").forEach(k=>k.onclick=e=>{e.stopPropagation();k.classList.toggle("on")});
+}
+function render(){buildChips();renderRiron();renderTW();renderRate()}
+const step=d=>{const l=inChap();let k=l.findIndex(([r,i])=>i===cur);k=(k+d+l.length)%l.length;
+  cur=l[k][1];OPEN={};TOPEN={};render();window.scrollTo({top:0})};
+$("#pPrev").onclick=()=>step(-1);$("#pNext").onclick=()=>step(1);
+$("#tPrev").onclick=()=>step(-1);$("#tNext").onclick=()=>step(1);
+/* タブ */
+$$(".tab").forEach(t=>t.onclick=()=>show(t.dataset.view));
+function show(v){
+  $$(".tab").forEach(t=>t.setAttribute("aria-selected",String(t.dataset.view===v)));
+  $$(".panel").forEach(p=>p.hidden=(p.id!=="v-"+v));
+  if(v==="today")renderToday();
+  if(v==="ouyou")renderOuyou();
+  if(v==="list")renderList();
+  if(v==="stats")renderStats();
+  window.scrollTo({top:0});
+}
+/* 一覧 */
+$("#q").addEventListener("input",renderList);
+function renderList(){
+  const q=$("#q").value.trim(),box=$("#listBox");box.innerHTML="";
+  if(q){
+    let n=0;
+    RIRON.forEach((r,ri)=>r.flat.forEach(x=>{
+      const txt=plain((x.h||"")+" "+(x.t||""));
+      const pos=txt.indexOf(q);if(pos<0)return;n++;
+      const s=Math.max(0,pos-22);
+      const frag=(s>0?"…":"")+esc(txt.slice(s,pos))+"<mark>"+esc(q)+"</mark>"+esc(txt.slice(pos+q.length,pos+q.length+38))+"…";
+      const w=document.createElement("div");
+      w.innerHTML='<button class="li"><span class="no">'+esc(r.no)+'</span><span class="tt">'+esc(x.h||r.ttl)+'</span>'+rkTag(r)+'</button><div class="hit">'+frag+'</div>';
+      w.querySelector("button").onclick=()=>{cur=ri;OPEN={};OPEN[x.id]=true;render();show("riron")};
+      box.appendChild(w);
+    }));
+    if(!n)box.innerHTML='<p class="empty">該当する本文がありません。</p>';
+    return;
+  }
+  CHAPS.forEach(c=>{
+    const g=document.createElement("div");g.className="chapgrp";g.innerHTML='<h3>'+esc(c)+'</h3>';
+    RIRON.forEach((r,ri)=>{
+      if(r.chap!==c)return;
+      const b=document.createElement("button");b.className="li";
+      b.innerHTML='<span class="no">'+esc(r.no)+'</span>'+rkTag(r)+'<span class="tt">'+esc(r.ttl)+'</span><span class="pg">'+rDone(r)+'/'+r.flat.length+'</span>';
+      b.onclick=()=>{cur=ri;OPEN={};render();show("riron")};
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+  });
+}
+/* 応用問題 */
+if(!OUYOU.length){const t=$('.tab[data-view="ouyou"]');if(t)t.remove();const q=$("#sQ");if(q)q.parentNode.remove();}
+const RNO=new Set(RIRON.map(r=>r.no));
+const OCHAPS=[...new Set(OUYOU.map(o=>o.chap))];
+let ocur=0, ochap=null, oA=false, oK=false;
+function oText(t){
+  let h=esc(t);
+  h=h.replace(/問題\s*(\d+)[－\-ー−]\s*(\d+)/g,function(m,a,b){
+    const no=a+'-'+b;
+    return RNO.has(no)?'<span class="xref" data-no="'+no+'">'+m+'</span>':m;});
+  h=h.replace(/…\s*([ＡＢＣABC])/g,function(m,r){
+    const k=r.replace(/[ＡＢＣ]/,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0)});
+    return '　<span class="rk" data-r="'+k+'">'+k+'</span>';});
+  return h;
+}
+const oPars=a=>a.map(x=>'<p class="oln'+(x.b?' b':'')+'" style="--i:'+x.i+'">'+oText(x.t)+'</p>').join('');
+function inOChap(){return OUYOU.map((o,i)=>[o,i]).filter(([o])=>!ochap||o.chap===ochap)}
+function buildOChips(){
+  const cb=$("#ouChaps");cb.innerHTML="";
+  const after=()=>{const l=inOChap();
+    if(l.length&&!l.some(([o,i])=>i===ocur)){ocur=l[0][1];oA=false;oK=false}
+    renderOuyou()};
+  const mk=(k,label)=>{const b=document.createElement("button");b.className="pk";b.textContent=label;
+    b.setAttribute("aria-pressed",String(ochap===k));b.onclick=()=>{ochap=k;after()};cb.appendChild(b)};
+  mk(null,"全分野");OCHAPS.forEach(c=>mk(c,c));
+  const pb=$("#ouPick");pb.innerHTML="";
+  inOChap().forEach(([o,i])=>{
+    const b=document.createElement("button");b.className="pk num q";b.textContent=o.no;
+    b.setAttribute("aria-pressed",String(i===ocur));
+    b.dataset.done=P.qa&&P.qa[o.no]?"1":"0";
+    b.onclick=()=>{ocur=i;oA=false;oK=false;renderOuyou();window.scrollTo({top:0})};
+    pb.appendChild(b);
+  });
+}
+function renderOuyou(){
+  const o=OUYOU[ocur],box=$("#ouBox");
+  if(!o){box.innerHTML='<p class="empty">問題がありません。</p>';return}
+  const done=!!(P.qa&&P.qa[o.no]);
+  let h='<div class="oh"><span class="chap">'+esc(o.chap)+'</span>';
+  h+='<div class="no"><small>問題</small>'+o.no+'　<span style="font-size:12px;color:var(--muted)">/ '+OUYOU.length+'</span></div>';
+  h+='<div class="meta">'+(o.pts?'<span class="pt">'+esc(o.pts)+'点</span>':'')+(o.src?esc(o.src):'')+'</div></div>';
+  h+='<div class="oblk">'+oPars(o.q)+'</div>';
+  h+='<div class="oact">'+
+     '<button id="oBtnA" class="'+(oA?'on':'')+'">'+(oA?'解答例を隠す':'解答例を見る')+'</button>'+
+     '<button id="oBtnK" class="'+(oK?'on':'')+'">'+(oK?'解説を隠す':'解説を見る')+'</button>'+
+     '<button id="oBtnD" class="'+(done?'done':'')+'">'+(done?'✓ 解けた':'解けた')+'</button></div>';
+  if(oA)h+='<div class="osec">解答例</div><div class="oblk">'+oPars(o.a)+'</div>';
+  if(oK)h+='<div class="osec">解　説</div><div class="oblk">'+oPars(o.k)+'</div>';
+  box.innerHTML=h;
+  $("#oBtnA").onclick=()=>{oA=!oA;renderOuyou()};
+  $("#oBtnK").onclick=()=>{oK=!oK;renderOuyou()};
+  $("#oBtnD").onclick=()=>{if(!P.qa)P.qa={};
+    if(P.qa[o.no])delete P.qa[o.no];else P.qa[o.no]=1;save();renderOuyou()};
+  box.querySelectorAll(".xref").forEach(el=>el.onclick=()=>{
+    const k=RIRON.findIndex(r=>r.no===el.dataset.no);
+    if(k<0)return;
+    cur=k;chap=null;rank=null;OPEN={};TOPEN={};render();show("riron")});
+  buildOChips();
+}
+const ostep=d=>{const l=inOChap();let k=l.findIndex(([o,i])=>i===ocur);k=(k+d+l.length)%l.length;
+  ocur=l[k][1];oA=false;oK=false;renderOuyou();window.scrollTo({top:0})};
+$("#oPrev").onclick=()=>ostep(-1);$("#oNext").onclick=()=>ostep(1);
+/* 記録 */
+function renderStats(){
+  $("#sR").textContent=RIRON.length;
+  $("#sP").textContent=Object.keys(P.ok).length;
+  $("#sT").textContent=RIRON.reduce((a,r)=>a+r.flat.length,0);
+  if($("#sQ"))$("#sQ").textContent=Object.keys(P.qa||{}).length+" / "+OUYOU.length;
+  const g=$("#gauges");g.innerHTML="";
+  (HASRANK?["A","B","C","—"]:[]).forEach(k=>{
+    const rs=RIRON.filter(r=>rkKey(r)===k);if(!rs.length)return;
+    const t=rs.reduce((a,r)=>a+r.flat.length,0),d=rs.reduce((a,r)=>a+rDone(r),0);
+    const el=document.createElement("div");el.className="gauge";
+    el.innerHTML='<div class="g-top"><span><span class="rk" data-r="'+esc(k)+'">'+esc(k)+'</span>　'+(k==="—"?"ランク未設定":"ランク"+k)+'　'+rs.length+'問</span><em>'+d+' / '+t+'</em></div>'+
+      '<div class="g-bar"><span style="width:'+(t?d/t*100:0)+'%"></span></div>';
+    g.appendChild(el);
+  });
+  if(HASRANK){const sep=document.createElement("div");sep.className="subhd";sep.textContent="問題別";g.appendChild(sep);}
+  RIRON.forEach((r,i)=>{
+    const t=r.flat.length,d=rDone(r);
+    const el=document.createElement("div");el.className="gauge";
+    el.innerHTML='<div class="g-top"><span>'+rkTag(r)+'　'+esc(r.no)+'　'+esc(r.ttl)+'</span><em>'+d+' / '+t+'</em></div>'+
+      '<div class="g-bar"><span style="width:'+(t?d/t*100:0)+'%"></span></div>';
+    el.onclick=()=>{cur=i;OPEN={};render();show("riron")};
+    g.appendChild(el);
+  });
+}
+$("#btnReset").onclick=()=>{if(!confirm("学習記録をすべて消します。よろしいですか。"))return;
+  P={ok:{},qa:{},sched:{},cycle:''};initSched();save();render();renderToday();renderStats()};
+(async()=>{
+  const raw=await store.get(KEY);
+  if(raw){try{const o=JSON.parse(raw);P={ok:o.ok||{},qa:o.qa||{},sched:o.sched||{},cycle:o.cycle||''}}catch(e){}}
+  initSched();save();render();renderToday();renderOuyou();
+})();
+</script>
+</body>
+</html>
